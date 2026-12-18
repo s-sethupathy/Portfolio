@@ -3,41 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sethupathy Selvaraj — Bioinformatics Developer & Clinical Genomics Engineer</title>
-  <meta name="description" content="Interactive bioinformatics portfolio and NGS pipeline hub of Sethupathy Selvaraj: Nextflow, clinical variant calling, SMN1/SMN2 CNV, RNA-Seq, microbial assembly, metagenomics, and ProteogenomiX." />
+  <title>Sethupathy Selvaraj — Bioinformatics Developer &amp; Clinical Genomics</title>
+  <meta name="description" content="Bioinformatics portfolio and NGS pipeline architecture of Sethupathy Selvaraj: Nextflow, clinical variant calling, SMN1/SMN2 CNV, RNA-Seq, microbial assembly, metagenomics, and ProteogenomiX." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body class="antialiased selection:bg-cyan-500/30">
-  <!-- Navigation -->
-  <header class="glass-nav sticky top-0 z-50 no-print">
-    <div class="max-w-7xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-2.5 font-bold text-lg">
-        <span class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-          <i class="fas fa-dna text-sm"></i>
-        </span>
-        <span class="gradient-text">Sethupathy Selvaraj</span>
+<body>
+  <!-- Header -->
+  <header class="nav-bar sticky top-0 z-50 no-print">
+    <div class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+      <a href="#home" class="font-semibold text-sm tracking-tight flex items-center gap-2">
+        <span>Sethupathy Selvaraj</span>
+        <span class="text-xs mono text-muted hidden sm:inline">/ bioinformatics</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm muted">
-        <a href="#pipelines" class="hover:text-cyan-400 transition-colors">Pipelines</a>
-        <a href="#experience" class="hover:text-cyan-400 transition-colors">Experience</a>
-        <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills &amp; DBs</a>
-        <a href="#repos" class="hover:text-cyan-400 transition-colors">Repositories</a>
-        <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-secondary">
+        <a href="#pipelines" class="hover:underline underline-offset-4">Pipelines</a>
+        <a href="#experience" class="hover:underline underline-offset-4">Experience</a>
+        <a href="#skills" class="hover:underline underline-offset-4">Stack</a>
+        <a href="#repos" class="hover:underline underline-offset-4">Repositories</a>
+        <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button id="theme-toggle" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5" title="Toggle Dark / Light theme">
-          <i id="theme-icon" class="fas fa-sun"></i>
-          <span id="theme-label">Light</span>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" class="btn-secondary px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5" title="Toggle theme">
+          <i id="theme-icon" class="fas fa-moon"></i>
+          <span id="theme-label">Dark</span>
         </button>
-        <a href="https://www.linkedin.com/in/sethupathys" target="_blank" rel="noopener noreferrer" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5" title="LinkedIn Profile">
-          <i class="fab fa-linkedin text-cyan-400"></i>
+        <a href="https://www.linkedin.com/in/sethupathys" target="_blank" rel="noopener noreferrer" class="btn-secondary px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5">
+          <i class="fab fa-linkedin"></i>
           <span class="hidden sm:inline">LinkedIn</span>
         </a>
       </div>
@@ -46,148 +44,148 @@
 
   <main>
     <!-- Hero -->
-    <section id="home" class="max-w-7xl mx-auto px-5 pt-12 pb-14">
-      <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <section id="home" class="max-w-6xl mx-auto px-5 pt-12 pb-12 border-b border-hairline">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-8">
-          <div class="inline-flex items-center gap-2 pill px-3 py-1 rounded-full text-xs mono mb-4">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Clinical &amp; Research Bioinformatics · Nextflow · Python · Linux</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            Building Reproducible <span class="gradient-text">Genomics &amp; Multi-Omics</span> Pipelines
-          </h1>
-
-          <p class="text-base sm:text-lg muted mt-4 max-w-2xl leading-relaxed">
-            Bioinformatics Developer specializing in automated NGS secondary &amp; tertiary workflows, clinical variant interpretation, SMN1/SMN2 copy-number determination, Nextflow RNA-Seq, microbial genome assembly, and FastAPI/Docker laboratory platforms.
+          <p class="text-xs mono accent-text uppercase tracking-wider font-medium">
+            Bioinformatics Developer · Clinical &amp; Research Genomics
           </p>
 
-          <div class="flex flex-wrap gap-3 mt-7">
-            <a href="#pipelines" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 hover:opacity-95 transition-opacity inline-flex items-center gap-2">
-              <i class="fas fa-diagram-project"></i> Explore Interactive Pipelines
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2 leading-tight">
+            Clinical NGS pipelines, multi-omics tooling, and reproducible laboratory automation.
+          </h1>
+
+          <p class="text-base text-secondary mt-4 max-w-2xl leading-relaxed">
+            I design and maintain automated secondary and tertiary genomics workflows—spanning germline/somatic variant calling, SMN1/SMN2 copy-number determination, Nextflow RNA-Seq, carrier/trio reporting, microbial genome assembly, and FastAPI/Docker bioinformatics platforms.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5 mt-6">
+            <a href="#pipelines" class="btn-primary px-4 py-2 rounded-md text-sm font-medium inline-flex items-center gap-2">
+              Browse Pipelines
             </a>
-            <a href="https://github.com/s-sethupathy" target="_blank" rel="noopener noreferrer" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium inline-flex items-center gap-2">
+            <a href="https://github.com/s-sethupathy" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3.5 py-2 rounded-md text-sm font-medium inline-flex items-center gap-2">
               <i class="fab fa-github"></i> GitHub
             </a>
-            <a href="https://www.linkedin.com/in/sethupathys" target="_blank" rel="noopener noreferrer" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium inline-flex items-center gap-2">
-              <i class="fab fa-linkedin text-cyan-400"></i> LinkedIn
+            <a href="https://www.linkedin.com/in/sethupathys" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3.5 py-2 rounded-md text-sm font-medium inline-flex items-center gap-2">
+              <i class="fab fa-linkedin"></i> LinkedIn
             </a>
-            <a href="https://drive.google.com/uc?export=download&id=1DuizICFEebZ-g-NKX2-n88qECWLztIsw" target="_blank" rel="noopener noreferrer" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium inline-flex items-center gap-2">
-              <i class="fas fa-file-pdf text-purple-400"></i> Resume
+            <a href="https://drive.google.com/uc?export=download&id=1DuizICFEebZ-g-NKX2-n88qECWLztIsw" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3.5 py-2 rounded-md text-sm font-medium inline-flex items-center gap-2">
+              Resume PDF
             </a>
           </div>
 
-          <div id="hero-highlights" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-8"></div>
+          <div id="hero-highlights" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-hairline"></div>
         </div>
 
         <div class="lg:col-span-4">
-          <div class="card-panel rounded-2xl p-6 text-center">
-            <img
-              src="assets/profile.jpg"
-              alt="Sethupathy Selvaraj"
-              class="w-40 h-40 rounded-full mx-auto object-cover border-4 border-cyan-500/30 shadow-xl"
-            />
-            <h2 class="text-xl font-bold mt-4">Sethupathy Selvaraj</h2>
-            <p class="text-xs mono text-cyan-400 mt-1">Bioinformatics Developer · Clinical Genomics</p>
-            <p class="text-xs muted mt-2">
-              <i class="fas fa-location-dot mr-1"></i> Chennai, Tamil Nadu, India
-            </p>
-
-            <div class="mt-5 pt-4 border-t border-slate-700/40 text-left space-y-2 text-xs mono muted">
-              <div class="flex justify-between">
-                <span>Workflow Engine</span>
-                <span class="text-cyan-400">Nextflow DSL2</span>
-              </div>
-              <div class="flex justify-between">
-                <span>Core Stack</span>
-                <span class="text-cyan-400">Python · FastAPI · R</span>
-              </div>
-              <div class="flex justify-between">
-                <span>Infrastructure</span>
-                <span class="text-cyan-400">Docker · Linux · SQL</span>
+          <div class="surface rounded-lg p-5">
+            <div class="flex items-center gap-4">
+              <img
+                src="assets/profile.jpg"
+                alt="Sethupathy Selvaraj"
+                class="w-16 h-16 rounded-md object-cover border border-hairline shrink-0"
+              />
+              <div>
+                <h2 class="font-semibold text-base">Sethupathy Selvaraj</h2>
+                <p class="text-xs text-muted">Chennai, Tamil Nadu, India</p>
               </div>
             </div>
+
+            <dl class="mt-5 pt-4 border-t border-hairline space-y-2.5 text-xs">
+              <div class="flex justify-between gap-2">
+                <dt class="text-muted">Workflows</dt>
+                <dd class="mono font-medium">Nextflow DSL2, nf-core</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-muted">Languages</dt>
+                <dd class="mono font-medium">Python, R, Bash, SQL</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-muted">Services &amp; Infra</dt>
+                <dd class="mono font-medium">FastAPI, Docker, Linux</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-muted">Focus</dt>
+                <dd class="mono font-medium">WES/WGS, CNV, RNA-Seq</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Pipelines Hub -->
-    <section id="pipelines" class="max-w-7xl mx-auto px-5 py-12">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <!-- Pipelines Workbench -->
+    <section id="pipelines" class="max-w-6xl mx-auto px-5 py-12 border-b border-hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
         <div>
-          <span class="text-xs mono uppercase tracking-widest text-cyan-400">Interactive Architecture</span>
-          <h2 class="text-3xl font-bold mt-1">Bioinformatics Pipelines Hub</h2>
-          <p class="text-sm muted mt-1">Filter by domain or tool, inspect every workflow stage, switch metagenomic tracks, and copy representative CLI invocations.</p>
+          <span class="text-xs mono uppercase tracking-wider accent-text font-medium">Architecture</span>
+          <h2 class="text-2xl font-bold tracking-tight mt-1">Bioinformatics Pipelines</h2>
+          <p class="text-sm text-secondary mt-1">Select a workflow to inspect stages, toolchains, inputs/outputs, and CLI invocations.</p>
         </div>
 
-        <div class="relative w-full md:w-80">
-          <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-xs muted"></i>
+        <div class="relative w-full md:w-72">
+          <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-xs text-muted"></i>
           <input
             id="pipeline-search"
             type="search"
-            placeholder="Search tools, pipelines (press / )..."
-            class="w-full pl-9 pr-3 py-2 rounded-xl text-sm pill focus:outline-none focus:border-cyan-400"
+            placeholder="Filter by tool or domain ( / )"
+            class="w-full pl-8 pr-3 py-1.5 rounded-md text-sm surface focus:outline-none focus:border-teal-600"
           />
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div id="pipeline-categories" class="flex flex-wrap gap-2"></div>
-        <div id="pipeline-count" class="text-xs mono muted"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div id="pipeline-categories" class="flex flex-wrap gap-1.5"></div>
+        <div id="pipeline-count" class="text-xs mono text-muted"></div>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <div id="pipeline-list" class="lg:col-span-4 space-y-3"></div>
+        <div id="pipeline-list" class="lg:col-span-4 surface rounded-lg overflow-hidden"></div>
         <div id="pipeline-inspector" class="lg:col-span-8"></div>
       </div>
     </section>
 
-    <!-- Experience, Education & Certifications -->
-    <section id="experience" class="max-w-7xl mx-auto px-5 py-12">
+    <!-- Experience & Education -->
+    <section id="experience" class="max-w-6xl mx-auto px-5 py-12 border-b border-hairline">
       <div class="mb-6">
-        <span class="text-xs mono uppercase tracking-widest text-cyan-400">Background</span>
-        <h2 class="text-3xl font-bold mt-1">Experience, Education &amp; Credentials</h2>
-        <p class="text-sm muted mt-1">Clinical diagnostics workflow engineering, oncology research, and foundational biotechnology training.</p>
+        <span class="text-xs mono uppercase tracking-wider accent-text font-medium">Background</span>
+        <h2 class="text-2xl font-bold tracking-tight mt-1">Experience &amp; Education</h2>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <div id="experience-list" class="lg:col-span-8 space-y-4"></div>
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div id="experience-list" class="lg:col-span-8"></div>
         <div id="education-certs" class="lg:col-span-4 space-y-4"></div>
       </div>
     </section>
 
-    <!-- Skills & Interactive Clinical Databases -->
-    <section id="skills" class="max-w-7xl mx-auto px-5 py-12">
+    <!-- Stack & Clinical Databases -->
+    <section id="skills" class="max-w-6xl mx-auto px-5 py-12 border-b border-hairline">
       <div class="mb-6">
-        <span class="text-xs mono uppercase tracking-widest text-cyan-400">Capabilities</span>
-        <h2 class="text-3xl font-bold mt-1">Technical Stack &amp; Clinical Knowledgebases</h2>
+        <span class="text-xs mono uppercase tracking-wider accent-text font-medium">Technical Stack</span>
+        <h2 class="text-2xl font-bold tracking-tight mt-1">Tools, Languages &amp; Knowledgebases</h2>
       </div>
 
       <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-      <div class="card-panel rounded-2xl p-6 mt-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 class="font-semibold text-base">Clinical Databases &amp; Variant Interpretation Resources</h3>
-            <p class="text-xs muted">Click any resource to inspect how it supports variant filtering and ACMG/oncology annotation.</p>
-          </div>
+      <div class="surface rounded-lg p-5 mt-6">
+        <div class="mb-3">
+          <h3 class="text-sm font-semibold">Clinical Databases &amp; Variant Annotation Resources</h3>
+          <p class="text-xs text-muted mt-0.5">Select a database to inspect its role in variant filtering and clinical interpretation.</p>
         </div>
-        <div id="db-chips" class="flex flex-wrap gap-2 mb-4"></div>
-        <div id="db-detail" class="rounded-xl p-4 bg-slate-950/50 border border-slate-700/40"></div>
+        <div id="db-chips" class="flex flex-wrap gap-1.5 mb-4"></div>
+        <div id="db-detail" class="surface-subtle rounded-md p-3.5"></div>
       </div>
     </section>
 
-    <!-- Open Source Repositories -->
-    <section id="repos" class="max-w-7xl mx-auto px-5 py-12">
+    <!-- Repositories -->
+    <section id="repos" class="max-w-6xl mx-auto px-5 py-12 border-b border-hairline">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-xs mono uppercase tracking-widest text-cyan-400">GitHub</span>
-          <h2 class="text-3xl font-bold mt-1">Open-Source Bioinformatics Repositories</h2>
-          <p class="text-sm muted mt-1">Publicly hosted tools and analytical projects on <span class="mono">@s-sethupathy</span>.</p>
+          <span class="text-xs mono uppercase tracking-wider accent-text font-medium">Open Source</span>
+          <h2 class="text-2xl font-bold tracking-tight mt-1">Public GitHub Repositories</h2>
         </div>
-        <a href="https://github.com/s-sethupathy?tab=repositories" target="_blank" rel="noopener noreferrer" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-2">
-          <i class="fab fa-github"></i> View All on GitHub
+        <a href="https://github.com/s-sethupathy?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5">
+          <i class="fab fa-github"></i> @s-sethupathy
         </a>
       </div>
 
@@ -195,63 +193,36 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="max-w-7xl mx-auto px-5 pt-10 pb-16">
-      <div class="card-panel rounded-2xl p-8">
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-          <div>
-            <span class="text-xs mono uppercase tracking-widest text-cyan-400">Collaborate</span>
-            <h2 class="text-3xl font-bold mt-1">Get In Touch</h2>
-            <p class="text-sm muted mt-2 leading-relaxed">
-              Open to collaborations and roles across clinical genomics, Nextflow pipeline automation, multi-omics software engineering, and precision medicine.
-            </p>
-            <div class="mt-5 space-y-2.5 text-sm">
-              <a href="mailto:sethupathyselvaraj01@gmail.com" class="flex items-center gap-3 hover:text-cyan-400 transition-colors">
-                <i class="fas fa-envelope text-cyan-400 w-5"></i>
-                <span>sethupathyselvaraj01@gmail.com</span>
-              </a>
-              <div class="flex items-center gap-3 muted">
-                <i class="fas fa-phone text-cyan-400 w-5"></i>
-                <span>+91 6383824543</span>
-              </div>
-              <div class="flex items-center gap-3 muted">
-                <i class="fas fa-location-dot text-cyan-400 w-5"></i>
-                <span>Chennai, Tamil Nadu, India</span>
-              </div>
-            </div>
+    <section id="contact" class="max-w-6xl mx-auto px-5 py-12">
+      <div class="surface rounded-lg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">Contact</h2>
+          <p class="text-sm text-secondary mt-1 max-w-xl">
+            Available for clinical bioinformatics, Nextflow pipeline engineering, and multi-omics software development collaborations.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-secondary">
+            <a href="mailto:sethupathyselvaraj01@gmail.com" class="hover:underline">sethupathyselvaraj01@gmail.com</a>
+            <span>+91 6383824543</span>
+            <span>Chennai, India</span>
           </div>
+        </div>
 
-          <div class="grid sm:grid-cols-2 gap-3">
-            <a href="https://www.linkedin.com/in/sethupathys" target="_blank" rel="noopener noreferrer" class="pill rounded-xl p-4 hover:border-cyan-400 transition-colors block">
-              <i class="fab fa-linkedin text-2xl text-cyan-400"></i>
-              <div class="font-semibold text-sm mt-2">LinkedIn</div>
-              <div class="text-xs muted mono mt-0.5">/in/sethupathys</div>
-            </a>
-            <a href="https://github.com/s-sethupathy" target="_blank" rel="noopener noreferrer" class="pill rounded-xl p-4 hover:border-cyan-400 transition-colors block">
-              <i class="fab fa-github text-2xl text-cyan-400"></i>
-              <div class="font-semibold text-sm mt-2">GitHub</div>
-              <div class="text-xs muted mono mt-0.5">@s-sethupathy</div>
-            </a>
-            <a href="https://drive.google.com/uc?export=download&id=1DuizICFEebZ-g-NKX2-n88qECWLztIsw" target="_blank" rel="noopener noreferrer" class="pill rounded-xl p-4 hover:border-cyan-400 transition-colors block sm:col-span-2">
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="font-semibold text-sm">Download Resume (PDF)</div>
-                  <div class="text-xs muted mt-0.5">Full technical CV &amp; pipeline summary</div>
-                </div>
-                <i class="fas fa-download text-cyan-400"></i>
-              </div>
-            </a>
-          </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href="https://www.linkedin.com/in/sethupathys" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3.5 py-2 rounded-md text-xs font-medium inline-flex items-center gap-1.5">
+            <i class="fab fa-linkedin"></i> linkedin.com/in/sethupathys
+          </a>
+          <a href="https://github.com/s-sethupathy" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3.5 py-2 rounded-md text-xs font-medium inline-flex items-center gap-1.5">
+            <i class="fab fa-github"></i> github.com/s-sethupathy
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/60 py-6 text-center text-xs muted">
-    <div class="max-w-7xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>© 2026 Sethupathy Selvaraj · Bioinformatics Developer &amp; Clinical Genomics</span>
-      <a href="#home" class="hover:text-cyan-400 transition-colors inline-flex items-center gap-1.5">
-        <i class="fas fa-arrow-up"></i> Back to Top
-      </a>
+  <footer class="border-t border-hairline py-6 text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 Sethupathy Selvaraj</span>
+      <a href="#home" class="hover:underline">Back to top</a>
     </div>
   </footer>
 

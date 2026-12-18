@@ -22,17 +22,19 @@ function esc(str) {
 function initTheme() {
   const saved = localStorage.getItem('portfolio_theme');
   const html = document.documentElement;
-  if (saved === 'light') {
-    html.classList.add('light');
+  if (saved === 'dark') {
+    html.classList.add('dark');
+  } else {
+    html.classList.remove('dark');
   }
   updateThemeButton();
 
   const btn = qs('#theme-toggle');
   if (btn) {
     btn.addEventListener('click', () => {
-      html.classList.toggle('light');
-      const isLight = html.classList.contains('light');
-      localStorage.setItem('portfolio_theme', isLight ? 'light' : 'dark');
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
       updateThemeButton();
     });
   }
@@ -41,9 +43,9 @@ function initTheme() {
 function updateThemeButton() {
   const icon = qs('#theme-icon');
   const label = qs('#theme-label');
-  const isLight = document.documentElement.classList.contains('light');
-  if (icon) icon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
-  if (label) label.textContent = isLight ? 'Dark' : 'Light';
+  const isDark = document.documentElement.classList.contains('dark');
+  if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+  if (label) label.textContent = isDark ? 'Light' : 'Dark';
 }
 
 function getStagesForPipeline(pipeline) {
@@ -91,9 +93,9 @@ function renderHighlights() {
   wrap.innerHTML = state.data.highlights
     .map(
       (h) => `
-      <div class="card-panel rounded-xl p-4 text-left">
-        <div class="text-2xl font-bold gradient-text">${esc(h.value)}</div>
-        <div class="text-xs muted mt-1">${esc(h.label)}</div>
+      <div class="py-3 pr-4">
+        <div class="text-2xl font-semibold tracking-tight">${esc(h.value)}</div>
+        <div class="text-xs text-muted mt-0.5">${esc(h.label)}</div>
       </div>`
     )
     .join('');
@@ -110,9 +112,9 @@ function renderCategories() {
           ? state.data.pipelines.length
           : state.data.pipelines.filter((p) => p.category === c).length;
       const active = state.activeCategory === c ? 'active' : '';
-      return `<button data-cat="${esc(c)}" class="tab-btn ${active} px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+      return `<button data-cat="${esc(c)}" class="filter-tab ${active} px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5">
         <span>${esc(c)}</span>
-        <span class="text-xs opacity-75 mono">${count}</span>
+        <span class="mono opacity-70">${count}</span>
       </button>`;
     })
     .join('');
@@ -138,18 +140,18 @@ function renderPipelineGridAndInspector() {
 
   const list = filteredPipelines();
   if (countEl) {
-    countEl.textContent = `${list.length} workflow${list.length === 1 ? '' : 's'} shown`;
+    countEl.textContent = `${list.length} of ${state.data.pipelines.length} workflows`;
   }
 
   if (!list.length) {
     listWrap.innerHTML = `
-      <div class="card-panel rounded-xl p-6 text-center">
-        <p class="text-sm muted">No pipelines matched "<span class="mono">${esc(state.searchQuery)}</span>".</p>
-        <button id="clear-filter-btn" class="mt-3 px-3 py-1.5 rounded-lg tab-btn text-xs">Reset Filters</button>
+      <div class="p-6 text-center">
+        <p class="text-sm text-secondary">No pipelines match "<span class="mono">${esc(state.searchQuery)}</span>".</p>
+        <button id="clear-filter-btn" class="mt-3 px-3 py-1.5 rounded-md btn-secondary text-xs">Reset filters</button>
       </div>`;
     inspectorWrap.innerHTML = `
-      <div class="card-panel rounded-2xl p-8 text-center muted text-sm">
-        Select or search a pipeline to inspect its interactive stages, tools, and CLI command.
+      <div class="surface rounded-lg p-8 text-center text-sm text-muted">
+        Select a pipeline from the index to inspect stages, tools, inputs, and outputs.
       </div>`;
     const resetBtn = qs('#clear-filter-btn');
     if (resetBtn) {
@@ -171,27 +173,15 @@ function renderPipelineGridAndInspector() {
 
   listWrap.innerHTML = list
     .map((p) => {
-      const selected = p.id === state.selectedPipelineId;
-      const borderCls = selected
-        ? 'border-cyan-400 shadow-lg shadow-cyan-500/10 ring-1 ring-cyan-400/40'
-        : '';
+      const selected = p.id === state.selectedPipelineId ? 'active' : '';
       return `
-      <button data-pipeline-id="${esc(p.id)}" class="card-panel ${borderCls} w-full text-left rounded-xl p-4 block">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider mono text-cyan-400">${esc(p.category)}</span>
-            <h3 class="font-semibold text-base mt-0.5 leading-snug">${esc(p.title)}</h3>
-          </div>
-          <span class="pill text-[11px] px-2 py-0.5 rounded-full shrink-0">${esc(p.badge || p.status)}</span>
+      <button data-pipeline-id="${esc(p.id)}" class="pipeline-item ${selected} w-full text-left px-4 py-3.5 block">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] mono text-muted">${esc(p.category)}</span>
+          <span class="text-[11px] mono accent-text">${esc(p.status)}</span>
         </div>
-        <p class="text-xs muted mt-2 line-clamp-2">${esc(p.summary)}</p>
-        <div class="flex flex-wrap gap-1.5 mt-3">
-          ${(p.tags || [])
-            .slice(0, 4)
-            .map((t) => `<span class="pill text-[11px] px-2 py-0.5 rounded-md mono">${esc(t)}</span>`)
-            .join('')}
-          ${p.tags && p.tags.length > 4 ? `<span class="text-[11px] muted px-1">+${p.tags.length - 4}</span>` : ''}
-        </div>
+        <div class="font-medium text-sm mt-1 leading-snug">${esc(p.title)}</div>
+        <div class="text-xs text-muted mt-1 truncate">${esc(p.subtitle)}</div>
       </button>`;
     })
     .join('');
@@ -216,36 +206,38 @@ function renderInspector(pipeline, container) {
   const activeStage = stages[stageIdx];
 
   container.innerHTML = `
-    <div class="card-panel rounded-2xl p-6">
-      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-700/40 pb-5">
+    <div class="surface rounded-lg p-6">
+      <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-hairline">
         <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="pill text-xs px-2.5 py-0.5 rounded-full mono text-cyan-400">${esc(pipeline.status)}</span>
-            <span class="pill text-xs px-2.5 py-0.5 rounded-full">${esc(pipeline.category)}</span>
+          <div class="flex items-center gap-2 text-xs mono text-muted">
+            <span class="accent-text font-medium">${esc(pipeline.status)}</span>
+            <span>/</span>
+            <span>${esc(pipeline.category)}</span>
+            ${pipeline.badge ? `<span>·</span><span>${esc(pipeline.badge)}</span>` : ''}
           </div>
-          <h3 class="text-2xl font-bold mt-2">${esc(pipeline.title)}</h3>
-          <p class="text-sm muted mt-1">${esc(pipeline.subtitle)}</p>
+          <h3 class="text-xl font-semibold mt-1.5 tracking-tight">${esc(pipeline.title)}</h3>
+          <p class="text-sm text-secondary mt-0.5">${esc(pipeline.subtitle)}</p>
         </div>
         ${
           pipeline.repoUrl
-            ? `<a href="${esc(pipeline.repoUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg tab-btn text-xs font-medium inline-flex items-center gap-2">
-                 <i class="fab fa-github"></i> View Repository
+            ? `<a href="${esc(pipeline.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5">
+                 <i class="fab fa-github"></i> Repository
                </a>`
             : ''
         }
       </div>
 
-      <p class="text-sm muted mt-4 leading-relaxed">${esc(pipeline.summary)}</p>
+      <p class="text-sm text-secondary mt-4 leading-relaxed">${esc(pipeline.summary)}</p>
 
       ${
         pipeline.metrics && pipeline.metrics.length
-          ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+          ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5 py-4 border-y border-hairline">
               ${pipeline.metrics
                 .map(
                   (m) => `
-                <div class="pill rounded-xl p-3">
-                  <div class="text-lg font-bold gradient-text">${esc(m.value)}</div>
-                  <div class="text-[11px] muted mt-0.5">${esc(m.label)}</div>
+                <div>
+                  <div class="text-base font-semibold">${esc(m.value)}</div>
+                  <div class="text-xs text-muted">${esc(m.label)}</div>
                 </div>`
                 )
                 .join('')}
@@ -255,12 +247,12 @@ function renderInspector(pipeline, container) {
 
       ${
         trackNames
-          ? `<div class="mt-6">
-              <div class="text-xs uppercase tracking-wider muted mb-2 mono">Select Analysis Track</div>
-              <div class="flex flex-wrap gap-2">
+          ? `<div class="mt-5">
+              <div class="text-xs mono text-muted uppercase tracking-wider mb-2">Workflow Track</div>
+              <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-md surface-subtle">
                 ${trackNames
                   .map(
-                    (tn) => `<button data-track="${esc(tn)}" class="tab-btn ${tn === activeTrack ? 'active' : ''} px-3 py-1.5 rounded-lg text-xs font-medium">${esc(tn)}</button>`
+                    (tn) => `<button data-track="${esc(tn)}" class="filter-tab ${tn === activeTrack ? 'active' : ''} px-3 py-1 rounded text-xs font-medium">${esc(tn)}</button>`
                   )
                   .join('')}
               </div>
@@ -270,20 +262,20 @@ function renderInspector(pipeline, container) {
 
       <div class="mt-6">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs uppercase tracking-wider muted mono">Interactive Workflow Stages (Click Any Stage)</span>
-          <span class="text-xs muted mono">${stages.length} steps</span>
+          <span class="text-xs mono text-muted uppercase tracking-wider">Pipeline Stages</span>
+          <span class="text-xs mono text-muted">Click a step to inspect I/O (${stages.length} steps)</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
           ${stages
             .map(
               (st, idx) => `
-            <button data-stage-idx="${idx}" class="stage-node ${idx === stageIdx ? 'active' : ''} rounded-xl p-3 text-left">
+            <button data-stage-idx="${idx}" class="stage-btn ${idx === stageIdx ? 'active' : ''} rounded-md p-3 text-left">
               <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold flex items-center justify-center mono">${esc(st.step)}</span>
-                <span class="font-medium text-xs leading-tight">${esc(st.name)}</span>
+                <span class="text-xs mono font-semibold accent-text">0${esc(st.step)}</span>
+                <span class="text-xs font-medium leading-snug">${esc(st.name)}</span>
               </div>
-              <div class="text-[11px] muted mt-1.5 truncate mono">${esc((st.tools || []).join(' · '))}</div>
+              <div class="text-[11px] text-muted mt-1 truncate mono">${esc((st.tools || []).join(', '))}</div>
             </button>`
             )
             .join('')}
@@ -291,25 +283,26 @@ function renderInspector(pipeline, container) {
 
         ${
           activeStage
-            ? `<div class="mt-4 rounded-xl p-4 border border-cyan-500/30 bg-slate-950/40">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h4 class="font-semibold text-sm text-cyan-400">
-                    Stage ${esc(activeStage.step)}: ${esc(activeStage.name)}
+            ? `<div class="mt-4 surface-subtle rounded-md p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-hairline">
+                  <h4 class="text-sm font-semibold">
+                    <span class="mono accent-text mr-1.5">Step ${esc(activeStage.step)}</span>
+                    ${esc(activeStage.name)}
                   </h4>
                   <div class="flex flex-wrap gap-1.5">
                     ${(activeStage.tools || [])
-                      .map((t) => `<span class="pill text-[11px] px-2 py-0.5 rounded-md mono">${esc(t)}</span>`)
+                      .map((t) => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded mono">${esc(t)}</span>`)
                       .join('')}
                   </div>
                 </div>
-                <p class="text-xs muted mt-2 leading-relaxed">${esc(activeStage.summary)}</p>
-                <div class="grid sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-slate-700/40 text-xs">
+                <p class="text-xs text-secondary mt-2.5 leading-relaxed">${esc(activeStage.summary)}</p>
+                <div class="grid sm:grid-cols-2 gap-4 mt-3 pt-3 border-t border-hairline text-xs">
                   <div>
-                    <span class="muted uppercase text-[10px] tracking-wider mono block">Inputs</span>
+                    <span class="mono text-[10px] uppercase tracking-wider text-muted block">Inputs</span>
                     <span class="mt-0.5 block">${esc(activeStage.inputs)}</span>
                   </div>
                   <div>
-                    <span class="muted uppercase text-[10px] tracking-wider mono block">Outputs</span>
+                    <span class="mono text-[10px] uppercase tracking-wider text-muted block">Outputs</span>
                     <span class="mt-0.5 block">${esc(activeStage.outputs)}</span>
                   </div>
                 </div>
@@ -322,19 +315,19 @@ function renderInspector(pipeline, container) {
         pipeline.cliExample
           ? `<div class="mt-6">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs uppercase tracking-wider muted mono">Representative CLI Invocation</span>
-                <button id="copy-cli-btn" class="text-xs text-cyan-400 hover:underline inline-flex items-center gap-1">
+                <span class="text-xs mono text-muted uppercase tracking-wider">Example Invocation</span>
+                <button id="copy-cli-btn" class="text-xs text-secondary hover:underline inline-flex items-center gap-1.5">
                   <i class="far fa-copy"></i> <span>Copy</span>
                 </button>
               </div>
-              <pre class="mono text-xs p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 overflow-x-auto text-cyan-300"><code>${esc(pipeline.cliExample)}</code></pre>
+              <pre class="cli-box mono text-xs p-3.5 rounded-md overflow-x-auto"><code>${esc(pipeline.cliExample)}</code></pre>
             </div>`
           : ''
       }
 
-      <div class="mt-5 flex flex-wrap gap-1.5">
+      <div class="mt-5 pt-4 border-t border-hairline flex flex-wrap gap-1.5">
         ${(pipeline.tags || [])
-          .map((t) => `<span class="pill text-[11px] px-2.5 py-1 rounded-md mono">${esc(t)}</span>`)
+          .map((t) => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded mono">${esc(t)}</span>`)
           .join('')}
       </div>
     </div>`;
@@ -361,7 +354,7 @@ function renderInspector(pipeline, container) {
         await navigator.clipboard.writeText(pipeline.cliExample);
         const span = qs('span', copyBtn);
         if (span) {
-          span.textContent = 'Copied!';
+          span.textContent = 'Copied';
           setTimeout(() => (span.textContent = 'Copy'), 1500);
         }
       } catch (_) {}
@@ -376,19 +369,22 @@ function renderExperienceAndCredentials() {
     expWrap.innerHTML = state.data.experience
       .map(
         (exp) => `
-      <div class="card-panel rounded-2xl p-6">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <span class="text-xs mono text-cyan-400">${esc(exp.period)} · ${esc(exp.type)}</span>
-            <h3 class="text-lg font-bold mt-1">${esc(exp.role)}</h3>
-            <p class="text-xs muted mt-0.5">${esc(exp.organization)} · ${esc(exp.location)}</p>
+      <div class="py-6 first:pt-0 border-b border-hairline last:border-b-0">
+        <div class="grid md:grid-cols-12 gap-4">
+          <div class="md:col-span-4">
+            <div class="text-xs mono text-muted">${esc(exp.period)}</div>
+            <div class="text-xs text-muted mt-1">${esc(exp.type)} · ${esc(exp.location)}</div>
           </div>
-        </div>
-        <ul class="mt-4 space-y-2 text-sm muted list-disc list-inside">
-          ${exp.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}
-        </ul>
-        <div class="flex flex-wrap gap-1.5 mt-4">
-          ${exp.stack.map((s) => `<span class="pill text-[11px] px-2.5 py-0.5 rounded-md mono">${esc(s)}</span>`).join('')}
+          <div class="md:col-span-8">
+            <h3 class="text-base font-semibold">${esc(exp.role)}</h3>
+            <div class="text-xs text-secondary mt-0.5">${esc(exp.organization)}</div>
+            <ul class="mt-3 space-y-1.5 text-sm text-secondary list-disc pl-4">
+              ${exp.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}
+            </ul>
+            <div class="flex flex-wrap gap-1.5 mt-3.5">
+              ${exp.stack.map((s) => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded mono">${esc(s)}</span>`).join('')}
+            </div>
+          </div>
         </div>
       </div>`
       )
@@ -399,11 +395,11 @@ function renderExperienceAndCredentials() {
     const eduHtml = (state.data.education || [])
       .map(
         (ed) => `
-      <div class="card-panel rounded-2xl p-5">
-        <span class="text-xs mono text-cyan-400">${esc(ed.period)} · ${esc(ed.grade)}</span>
-        <h3 class="text-base font-bold mt-1">${esc(ed.degree)}</h3>
-        <p class="text-xs muted mt-0.5">${esc(ed.institution)}</p>
-        <p class="text-xs muted mt-2.5 leading-relaxed">${esc(ed.details)}</p>
+      <div class="surface rounded-lg p-5">
+        <div class="text-xs mono text-muted">${esc(ed.period)} · ${esc(ed.grade)}</div>
+        <h3 class="text-sm font-semibold mt-1">${esc(ed.degree)}</h3>
+        <div class="text-xs text-secondary mt-0.5">${esc(ed.institution)}</div>
+        <p class="text-xs text-muted mt-2.5 leading-relaxed">${esc(ed.details)}</p>
       </div>`
       )
       .join('');
@@ -411,11 +407,11 @@ function renderExperienceAndCredentials() {
     const certHtml = (state.data.certifications || [])
       .map(
         (c) => `
-      <div class="card-panel rounded-2xl p-5">
-        <span class="text-xs mono text-purple-400">License / Certification · ${esc(c.issued)}</span>
-        <h3 class="text-base font-bold mt-1">${esc(c.title)}</h3>
-        <p class="text-xs muted mt-0.5">${esc(c.issuer)} · Credential ID: <span class="mono">${esc(c.credentialId)}</span></p>
-        <p class="text-xs muted mt-2.5 leading-relaxed">${esc(c.details)}</p>
+      <div class="surface rounded-lg p-5">
+        <div class="text-xs mono text-muted">Certification · ${esc(c.issued)}</div>
+        <h3 class="text-sm font-semibold mt-1">${esc(c.title)}</h3>
+        <div class="text-xs text-secondary mt-0.5">${esc(c.issuer)} · ID: <span class="mono">${esc(c.credentialId)}</span></div>
+        <p class="text-xs text-muted mt-2.5 leading-relaxed">${esc(c.details)}</p>
       </div>`
       )
       .join('');
@@ -430,15 +426,10 @@ function renderSkillsAndDatabases() {
     skillsWrap.innerHTML = state.data.skills
       .map(
         (g) => `
-      <div class="card-panel rounded-2xl p-5">
-        <div class="flex items-center gap-2.5 mb-3">
-          <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
-            <i class="fas ${esc(g.icon)}"></i>
-          </span>
-          <h3 class="font-semibold text-base">${esc(g.group)}</h3>
-        </div>
-        <ul class="space-y-2 text-xs muted">
-          ${g.items.map((it) => `<li class="flex gap-2"><span class="text-cyan-400">▸</span><span>${esc(it)}</span></li>`).join('')}
+      <div class="surface rounded-lg p-5">
+        <h3 class="text-sm font-semibold pb-2.5 border-b border-hairline">${esc(g.group)}</h3>
+        <ul class="mt-3 space-y-2 text-xs text-secondary">
+          ${g.items.map((it) => `<li class="leading-relaxed">${esc(it)}</li>`).join('')}
         </ul>
       </div>`
       )
@@ -455,14 +446,14 @@ function renderDatabases() {
 
   chipsWrap.innerHTML = state.data.databases
     .map(
-      (d) => `<button data-db="${esc(d.name)}" class="db-chip ${d.name === state.activeDb ? 'active text-cyan-400' : 'muted'} px-3 py-1.5 rounded-lg text-xs font-medium mono">${esc(d.name)}</button>`
+      (d) => `<button data-db="${esc(d.name)}" class="db-btn ${d.name === state.activeDb ? 'active' : ''} px-3 py-1.5 rounded-md text-xs font-medium mono">${esc(d.name)}</button>`
     )
     .join('');
 
   const cur = state.data.databases.find((d) => d.name === state.activeDb) || state.data.databases[0];
   detailWrap.innerHTML = `
-    <div class="text-xs mono text-cyan-400 uppercase tracking-wider">${esc(cur.name)}</div>
-    <p class="text-sm mt-1 muted">${esc(cur.role)}</p>
+    <div class="text-xs mono font-semibold accent-text">${esc(cur.name)}</div>
+    <p class="text-sm text-secondary mt-1">${esc(cur.role)}</p>
   `;
 
   qsa('button[data-db]', chipsWrap).forEach((btn) => {
@@ -481,18 +472,17 @@ function renderRepos() {
     wrap.innerHTML = repos
       .map(
         (r) => `
-      <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="card-panel rounded-2xl p-5 block">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <i class="fab fa-github text-cyan-400"></i>
-            <h3 class="font-semibold text-base">${esc(r.name)}</h3>
+      <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="repo-card rounded-lg p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-sm">${esc(r.name)}</span>
+            <span class="tag-chip text-[11px] px-2 py-0.5 rounded mono">${esc(r.language || 'Code')}</span>
           </div>
-          <span class="pill text-[11px] px-2 py-0.5 rounded-full mono">${esc(r.language || 'Code')}</span>
+          <p class="text-xs text-secondary mt-2.5 leading-relaxed">${esc(r.description)}</p>
         </div>
-        <p class="text-xs muted mt-2.5 leading-relaxed">${esc(r.description)}</p>
-        <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-700/40 text-xs muted mono">
-          <span>${r.stars !== undefined ? `★ ${r.stars}` : 'Open Source'}</span>
-          <span class="text-cyan-400">Open Repo →</span>
+        <div class="flex items-center justify-between mt-4 pt-3 border-t border-hairline text-xs text-muted mono">
+          <span>${r.stars !== undefined ? `★ ${r.stars}` : esc(r.visibility || 'Public')}</span>
+          <span class="accent-text">github.com →</span>
         </div>
       </a>`
       )
@@ -501,7 +491,6 @@ function renderRepos() {
 
   draw(state.data.repos);
 
-  // Opportunistically enrich star counts from public GitHub API without failing if rate-limited
   fetch('https://api.github.com/users/s-sethupathy/repos?per_page=30')
     .then((res) => (res.ok ? res.json() : null))
     .then((ghRepos) => {
