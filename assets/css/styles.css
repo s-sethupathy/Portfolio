@@ -36,16 +36,40 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cli-box {
+  background-color: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--border);
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .filter-tab,
+  .db-btn {
+    min-height: 36px;
+  }
+  .pipeline-item,
+  .stage-btn {
+    min-height: 44px;
+  }
 }
 
 .mono {
@@ -181,12 +205,6 @@ body {
   background-color: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
-}
-
-.cli-box {
-  background-color: var(--code-bg);
-  color: var(--code-text);
-  border: 1px solid var(--border);
 }
 
 .repo-card {

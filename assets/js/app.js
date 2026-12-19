@@ -190,6 +190,10 @@ function renderPipelineGridAndInspector() {
     btn.addEventListener('click', () => {
       state.selectedPipelineId = btn.dataset.pipelineId;
       renderPipelineGridAndInspector();
+      if (window.innerWidth < 1024) {
+        const target = qs('#pipeline-inspector');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 
@@ -206,17 +210,17 @@ function renderInspector(pipeline, container) {
   const activeStage = stages[stageIdx];
 
   container.innerHTML = `
-    <div class="surface rounded-lg p-6">
+    <div class="surface rounded-lg p-4 sm:p-6 min-w-0">
       <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-hairline">
-        <div>
-          <div class="flex items-center gap-2 text-xs mono text-muted">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs mono text-muted">
             <span class="accent-text font-medium">${esc(pipeline.status)}</span>
             <span>/</span>
             <span>${esc(pipeline.category)}</span>
             ${pipeline.badge ? `<span>·</span><span>${esc(pipeline.badge)}</span>` : ''}
           </div>
-          <h3 class="text-xl font-semibold mt-1.5 tracking-tight">${esc(pipeline.title)}</h3>
-          <p class="text-sm text-secondary mt-0.5">${esc(pipeline.subtitle)}</p>
+          <h3 class="text-lg sm:text-xl font-semibold mt-1.5 tracking-tight break-words">${esc(pipeline.title)}</h3>
+          <p class="text-xs sm:text-sm text-secondary mt-0.5">${esc(pipeline.subtitle)}</p>
         </div>
         ${
           pipeline.repoUrl
@@ -524,8 +528,26 @@ function initSearchAndShortcuts() {
   });
 }
 
+function initMobileMenu() {
+  const btn = qs('#mobile-menu-btn');
+  const nav = qs('#mobile-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', () => {
+    const isHidden = nav.classList.contains('hidden');
+    nav.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+  });
+  qsa('.mobile-nav-link', nav).forEach((link) => {
+    link.addEventListener('click', () => {
+      nav.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
 async function boot() {
   initTheme();
+  initMobileMenu();
   initSearchAndShortcuts();
   try {
     const res = await fetch('data/pipelines.json');

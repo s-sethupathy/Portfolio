@@ -4,17 +4,16 @@
     "shortName": "Sethupathy S",
     "title": "Bioinformatics Developer & Clinical Genomics Engineer",
     "headline": "Custom Pipeline Development · Clinical & Research Genomics · Multi-Omics Integration · Python · FastAPI · Nextflow · Docker · Linux",
-    "about": "Bioinformatics Developer with 2 years of experience across 4,000+ human genome samples in Primary and Secondary Analysis—building end-to-end clinical and research genomics pipelines, variant interpretation workflows, CNV/SMN1-SMN2 copy-number tools, RNA-Seq automation, gene/exon coverage QC platforms, and reporting systems across Python, FastAPI, Nextflow, SQL, Apptainer, Docker, and Linux.",
+    "about": "Bioinformatics Developer with 2 years of experience across 4,000+ human genome samples in Primary and Secondary Analysis—building end-to-end clinical and research genomics pipelines, variant interpretation workflows, gene/exon coverage QC platforms, RNA-Seq automation, and reporting systems across Python, FastAPI, Nextflow, SQL, Apptainer, Docker, and Linux.",
     "location": "Chennai, Tamil Nadu, India",
     "email": "sethupathyselvaraj01@gmail.com",
-    "phone": "+91 6383824543",
     "github": "https://github.com/s-sethupathy"
   },
   "highlights": [
-    { "value": "4,000+", "label": "Human Genome Samples (Primary & Secondary)" },
-    { "value": "2 Years", "label": "Clinical & NGS Bioinformatics" },
-    { "value": "99.7%", "label": "Variant Sanger Concordance" },
-    { "value": "8", "label": "Production & Research Pipelines" }
+    { "value": "4,000+", "label": "Human Genomes (Primary & Secondary)" },
+    { "value": "2 Years", "label": "Clinical NGS & Bioinformatics" },
+    { "value": "4", "label": "Clinical & Microbial Pipelines" },
+    { "value": "150+", "label": "Microbiome Profiles Analyzed" }
   ],
   "experience": [
     {
@@ -24,25 +23,12 @@
       "type": "Primary & Secondary Analysis",
       "bullets": [
         "Hands-on experience across 4,000+ human genome (WES/WGS) samples in Primary and Secondary Analysis—spanning BCL/FASTQ QC, alignment, deduplication, variant calling, annotation, and clinical reporting.",
-        "Built SMN1/SMN2 copy-number determination workflows and specialized analytical pipelines for genomically complex and paralogous regions.",
         "Created gene- and exon-level coverage and sequencing QC validation platforms used in routine laboratory workflows.",
-        "Developed and maintained reproducible Nextflow RNA-Seq pipelines for transcriptomic profiling.",
+        "Developing reproducible Nextflow RNA-Seq and metagenomics pipelines (currently under production with early access).",
         "Built clinical reporting automation for fertility genetics, carrier screening, trio analysis, and pharmacogenomics.",
         "Engineered scalable internal analytics dashboards and workflow automation services using Python, FastAPI, SQL, Apptainer, Docker, Linux, and Nextflow."
       ],
       "stack": ["Python", "FastAPI", "Nextflow", "Apptainer", "Docker", "SQL", "Linux"]
-    },
-    {
-      "role": "Bioinformatician (Oncology Genomics Research)",
-      "period": "Jul 2024 – Oct 2024",
-      "location": "Chennai, Tamil Nadu, India",
-      "type": "Research",
-      "bullets": [
-        "Led computational analysis of glioblastoma multiforme (GBM) tumor vs. matched normal high-throughput sequencing datasets ('From Mutation to Treatment').",
-        "Built a somatic variant workflow integrating FastQC, BWA, GATK, and ANNOVAR to identify key driver alterations including EGFR amplifications, TP53, and PTEN mutations.",
-        "Visualized variant distributions, mutation impacts, and chromosomal aberrations in Power BI to inform precision oncology frameworks."
-      ],
-      "stack": ["FastQC", "BWA", "GATK", "ANNOVAR", "Python", "Power BI"]
     }
   ],
   "education": [
@@ -71,10 +57,10 @@
       "category": "Clinical Genomics",
       "status": "Production",
       "badge": "Clinical-Grade",
-      "summary": "Automated germline, somatic, trio, carrier-screening, fertility genetics, and pharmacogenomics NGS pipelines spanning 4,000+ human genome samples and achieving 99.7% Sanger concordance from raw FASTQ to ACMG-ready reports.",
+      "summary": "Automated germline, somatic, trio, carrier-screening, fertility genetics, and pharmacogenomics NGS pipelines spanning 4,000+ human genome samples from raw FASTQ to ACMG-ready reports.",
       "metrics": [
         { "label": "Samples Processed", "value": "4,000+" },
-        { "label": "Sanger Concordance", "value": "99.7%" },
+        { "label": "Scope", "value": "WES / WGS" },
         { "label": "Turnaround", "value": "48 hr" }
       ],
       "tags": ["Nextflow DSL2", "nf-core/sarek", "Parabricks", "BWA-MEM2", "GATK", "DeepVariant", "Mutect2", "Strelka2", "Manta", "CNVkit", "VEP", "SnpEff", "MultiQC"],
@@ -132,56 +118,13 @@
       ]
     },
     {
-      "id": "smn-copy-number-qc",
-      "title": "SMN1/SMN2 Copy-Number & Gene Coverage QC",
-      "subtitle": "Paralog-Aware CNV Determination & Clinical Validation Platform",
-      "category": "Clinical Genomics",
-      "status": "Production",
-      "badge": "Complex Regions",
-      "summary": "Specialized WES/NGS copy-number workflow resolving homologous SMN1 and SMN2 loci alongside automated gene-level coverage and sequencing QC dashboards for routine clinical validation.",
-      "metrics": [
-        { "label": "Target Region", "value": "SMN1/SMN2" },
-        { "label": "Backend", "value": "FastAPI" },
-        { "label": "Runtime", "value": "Docker" }
-      ],
-      "tags": ["Python", "FastAPI", "SQL", "Docker", "SAMtools", "WES", "CNV", "Linux"],
-      "repoUrl": null,
-      "cliExample": "docker run --rm -v $PWD:/data smn-cnv-qc:latest --bam /data/sample.bam --bed /data/smn_targets.bed --out /data/qc_report.json",
-      "stages": [
-        {
-          "step": 1,
-          "name": "Paralog-Specific Read Extraction",
-          "summary": "Extract reads spanning distinguishing SMN1/SMN2 exon 7–8 paralogous sequence variants (PSVs) and flanking regions.",
-          "tools": ["SAMtools", "Python", "Pysam"],
-          "inputs": "Aligned WES/WGS BAM + target coordinates",
-          "outputs": "Site-specific depth & PSV allele counts"
-        },
-        {
-          "step": 2,
-          "name": "Normalized Copy-Number Estimation",
-          "summary": "Normalize exon read depth against intra-batch reference loci and compute SMN1 vs. SMN2 copy-number ratios.",
-          "tools": ["Python", "NumPy", "Pandas", "SQL"],
-          "inputs": "Sample & cohort depth matrices",
-          "outputs": "SMN1/SMN2 copy-number calls & confidence intervals"
-        },
-        {
-          "step": 3,
-          "name": "Gene Coverage & QC Dashboard",
-          "summary": "Aggregate 20x/30x exon coverage completeness, uniformity, and sample QC flags via FastAPI dashboards.",
-          "tools": ["FastAPI", "SQL", "Docker"],
-          "inputs": "Per-exon coverage & CNV JSONs",
-          "outputs": "Interactive assay validation & coverage report"
-        }
-      ]
-    },
-    {
       "id": "nextflow-rnaseq",
       "title": "Reproducible Nextflow RNA-Seq Pipeline",
       "subtitle": "Automated Transcriptomic Quantification & Differential Expression",
       "category": "Clinical Genomics",
-      "status": "Production",
-      "badge": "Nextflow DSL2",
-      "summary": "Containerized Nextflow RNA-Seq pipeline automating read QC, splice-aware alignment, gene quantification, differential expression, and standardized QC reporting.",
+      "status": "Early Access",
+      "badge": "Under Production · Early Access",
+      "summary": "Containerized Nextflow RNA-Seq pipeline currently under production with early access available—automating read QC, splice-aware alignment, gene quantification, differential expression, and standardized QC reporting.",
       "metrics": [
         { "label": "Orchestrator", "value": "Nextflow" },
         { "label": "Containers", "value": "Docker" },
@@ -214,49 +157,6 @@
           "tools": ["R", "DESeq2", "Python", "MultiQC"],
           "inputs": "Count matrix + sample design",
           "outputs": "DE tables, PCA/volcano plots & HTML report"
-        }
-      ]
-    },
-    {
-      "id": "gbm-tumor-heterogeneity",
-      "title": "Brain Tumor Heterogeneity Pipeline (GBM)",
-      "subtitle": "From Mutation to Treatment: Tumor vs. Normal Somatic Analysis",
-      "category": "Clinical Genomics",
-      "status": "Research",
-      "badge": "Oncology",
-      "summary": "Comparative tumor-normal glioblastoma multiforme (GBM) NGS analysis pipeline identifying EGFR amplifications, TP53, and PTEN driver mutations with interactive chromosomal aberration dashboards.",
-      "metrics": [
-        { "label": "Key Drivers", "value": "EGFR / TP53" },
-        { "label": "Cohort", "value": "Tumor-Normal" },
-        { "label": "Reporting", "value": "Power BI" }
-      ],
-      "tags": ["FastQC", "BWA", "GATK", "ANNOVAR", "Python", "Power BI"],
-      "repoUrl": null,
-      "cliExample": "bwa mem -t 8 hg38.fa tumor_R1.fq.gz tumor_R2.fq.gz | samtools sort -o tumor.sorted.bam",
-      "stages": [
-        {
-          "step": 1,
-          "name": "Matched Tumor-Normal QC & Alignment",
-          "summary": "Assess sequencing quality with FastQC and map paired glioblastoma tumor and matched normal reads with BWA.",
-          "tools": ["FastQC", "BWA", "SAMtools"],
-          "inputs": "Tumor & Normal FASTQ pairs",
-          "outputs": "Sorted BAM alignments"
-        },
-        {
-          "step": 2,
-          "name": "Somatic Variant Calling & Annotation",
-          "summary": "Call tumor-specific SNVs/indels with GATK and functionally annotate coding impacts using ANNOVAR.",
-          "tools": ["GATK", "ANNOVAR"],
-          "inputs": "Tumor-Normal BAMs",
-          "outputs": "Annotated somatic variant catalog (EGFR, TP53, PTEN)"
-        },
-        {
-          "step": 3,
-          "name": "Heterogeneity & Therapeutic Visualization",
-          "summary": "Model clonal variant distribution, mutation burden, and chromosomal alterations in Power BI.",
-          "tools": ["Python", "Power BI"],
-          "inputs": "Annotated somatic VCF tables",
-          "outputs": "Interactive GBM precision-treatment report"
         }
       ]
     },
@@ -325,9 +225,9 @@
       "title": "Dual-Track Metagenomics Pipeline",
       "subtitle": "16S rRNA Amplicon & Shotgun Metagenomic Workflows",
       "category": "Microbial & Metagenomics",
-      "status": "Research",
-      "badge": "Dual-Track",
-      "summary": "Comparative microbiome pipeline supporting both QIIME2/DADA2 16S amplicon ASV profiling and deep shotgun taxonomic, functional pathway, MAG binning, and resistome characterization.",
+      "status": "Early Access",
+      "badge": "Under Production · Early Access",
+      "summary": "Comparative microbiome pipeline currently under production with early access available—supporting both QIIME2/DADA2 16S amplicon ASV profiling and deep shotgun taxonomic, functional pathway, MAG binning, and resistome characterization.",
       "metrics": [
         { "label": "Samples Analyzed", "value": "150+" },
         { "label": "Species Profiled", "value": "500+" },
@@ -407,83 +307,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "proteogenomix-tool",
-      "title": "ProteogenomiX Multi-Omics & CLI Platform",
-      "subtitle": "Biomarker Identification across FASTA, mzML, BAM & VCF",
-      "category": "Proteogenomics",
-      "status": "Open Source",
-      "badge": "GitHub + PyPI",
-      "summary": "Multi-omics biomarker identification platform spanning both an interactive Python/Streamlit/Plotly web app (ProteogenomiX_Tool) and a multi-format Linux CLI (pip install proteogenomics) supporting FASTA, mzML, FASTQ, BAM, VCF, CSV, and TSV.",
-      "metrics": [
-        { "label": "Primary Stack", "value": "Python" },
-        { "label": "Visualizations", "value": "Plotly" },
-        { "label": "Formats", "value": "FASTA / VCF / mzML" }
-      ],
-      "tags": ["Python", "Streamlit", "BioPython", "Pandas", "Plotly", "SQLite", "PyPI", "Linux CLI"],
-      "repoUrl": "https://github.com/s-sethupathy/ProteogenomiX_Tool",
-      "cliExample": "git clone https://github.com/s-sethupathy/ProteogenomiX_Tool.git && cd ProteogenomiX_Tool && streamlit run app.py",
-      "stages": [
-        {
-          "step": 1,
-          "name": "Multi-Format Omics Ingestion",
-          "summary": "Parse FASTA, mzML, FASTQ, BAM, VCF, CSV/TSV, JSON, and XML inputs cleanly via BioPython and custom parsers.",
-          "tools": ["BioPython", "Python", "CLI"],
-          "inputs": "Proteomics & genomics files (.fasta, .mzML, .vcf)",
-          "outputs": "Normalized sequence & variant objects"
-        },
-        {
-          "step": 2,
-          "name": "Mutation-Based Biomarker Scoring",
-          "summary": "Integrate proteomics and genomics signals to rank candidate biomarkers with automated filtering.",
-          "tools": ["core_analysis.py", "Pandas", "NumPy"],
-          "inputs": "Parsed multi-omics records",
-          "outputs": "Ranked candidate biomarker matrix"
-        },
-        {
-          "step": 3,
-          "name": "Interactive Dashboards & Export",
-          "summary": "Explore zoomed Plotly visualizations, track run histories in SQLite, and export timestamped CSV/PDF reports.",
-          "tools": ["Streamlit", "Plotly", "SQLite"],
-          "inputs": "Biomarker result matrices",
-          "outputs": "Interactive charts, CSV & PDF reports"
-        }
-      ]
-    },
-    {
-      "id": "ngs-statistical-assessment",
-      "title": "NGS Data Handling & Statistical Analysis",
-      "subtitle": "Applied Genomics & Reproducible Biological Interpretation",
-      "category": "Clinical Genomics",
-      "status": "Open Source",
-      "badge": "GitHub Repo",
-      "summary": "Collection of applied NGS preprocessing, statistical hypothesis testing, and biological data interpretation workflows structured for reproducible reporting.",
-      "metrics": [
-        { "label": "Modules", "value": "NGS + Stats" },
-        { "label": "Format", "value": "HTML / Code" }
-      ],
-      "tags": ["NGS", "Statistical Analysis", "Python", "R", "HTML Reports"],
-      "repoUrl": "https://github.com/s-sethupathy/pupil-bio--assesement",
-      "cliExample": "git clone https://github.com/s-sethupathy/pupil-bio--assesement.git",
-      "stages": [
-        {
-          "step": 1,
-          "name": "Data Handling & Cleaning",
-          "summary": "Filter, normalize, and inspect biological tabular and sequencing outputs for downstream modeling.",
-          "tools": ["Python", "Pandas", "R"],
-          "inputs": "Raw biological datasets",
-          "outputs": "Normalized analysis matrices"
-        },
-        {
-          "step": 2,
-          "name": "NGS & Statistical Interpretation",
-          "summary": "Run sequence quality evaluation, comparative statistics, and generate interpretable visual reports.",
-          "tools": ["Statistical Testing", "HTML Reporting"],
-          "inputs": "Cleaned matrices & NGS metrics",
-          "outputs": "Interpreted biological reports"
-        }
-      ]
     }
   ],
   "skills": [
@@ -492,8 +315,8 @@
       "icon": "fa-dna",
       "items": [
         "Germline & Somatic Variant Calling (GATK, Mutect2, Strelka2, DeepVariant, FreeBayes)",
-        "SMN1/SMN2 Copy-Number Workflows & Complex Region Analysis",
         "CNV/SV Detection (CNVkit, Manta, DELLY), TMB & MSI Profiling (TIDE)",
+        "Exon- & Gene-Level Coverage QC, Target BED Comparison & Audit Reporting",
         "Fertility Genetics, Carrier Screening, Trio Analysis & Pharmacogenomics"
       ]
     },
@@ -541,25 +364,11 @@
   ],
   "repos": [
     {
-      "name": "ProteogenomiX_Tool",
-      "language": "Python",
-      "visibility": "Public",
-      "description": "Interactive Streamlit + BioPython + Plotly platform for proteomics & genomics FASTA biomarker identification and reporting.",
-      "url": "https://github.com/s-sethupathy/ProteogenomiX_Tool"
-    },
-    {
       "name": "biomarkeranalysis",
       "language": "Python",
       "visibility": "Public",
       "description": "Biomarker analysis workflow combining FASTA sequence processing, statistical scoring, and interactive visualization.",
       "url": "https://github.com/s-sethupathy/biomarkeranalysis"
-    },
-    {
-      "name": "pupil-bio--assesement",
-      "language": "HTML / R / Python",
-      "visibility": "Public",
-      "description": "NGS data handling, statistical analysis, and biological data interpretation portfolio assessments.",
-      "url": "https://github.com/s-sethupathy/pupil-bio--assesement"
     }
   ]
 }

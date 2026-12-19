@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sethupathy Selvaraj — Bioinformatics Developer &amp; Clinical Genomics</title>
-  <meta name="description" content="Bioinformatics portfolio and NGS pipeline architecture of Sethupathy Selvaraj: Nextflow, clinical variant calling, SMN1/SMN2 CNV, RNA-Seq, microbial assembly, metagenomics, and ProteogenomiX." />
+  <meta name="description" content="Bioinformatics portfolio and NGS pipeline architecture of Sethupathy Selvaraj: 4,000+ human genome samples (Primary &amp; Secondary Analysis), Nextflow, clinical variant calling, RNA-Seq, and microbial genomics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -29,30 +29,41 @@
         <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="mobile-menu-btn" class="md:hidden btn-secondary px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+          <span>Menu</span>
+        </button>
         <button id="theme-toggle" class="btn-secondary px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5" title="Toggle theme">
           <i id="theme-icon" class="fas fa-moon"></i>
           <span id="theme-label">Dark</span>
         </button>
       </div>
     </div>
+    <nav id="mobile-nav" class="hidden md:hidden border-t border-hairline px-5 py-2.5 flex flex-wrap gap-3 text-xs text-secondary">
+      <a href="#pipelines" class="mobile-nav-link py-1 hover:underline">Pipelines</a>
+      <a href="#experience" class="mobile-nav-link py-1 hover:underline">Experience</a>
+      <a href="#skills" class="mobile-nav-link py-1 hover:underline">Stack</a>
+      <a href="#repos" class="mobile-nav-link py-1 hover:underline">Repositories</a>
+      <a href="#contact" class="mobile-nav-link py-1 hover:underline">Contact</a>
+    </nav>
   </header>
 
   <main>
     <!-- Hero -->
-    <section id="home" class="max-w-6xl mx-auto px-5 pt-12 pb-12 border-b border-hairline">
-      <div class="grid lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-8">
+    <section id="home" class="max-w-6xl mx-auto px-4 sm:px-5 pt-8 sm:pt-12 pb-10 sm:pb-12 border-b border-hairline">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="lg:col-span-8 min-w-0">
           <p class="text-xs mono accent-text uppercase tracking-wider font-medium">
             Bioinformatics Developer · Clinical &amp; Research Genomics
           </p>
 
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2 leading-tight">
-            Clinical NGS pipelines, multi-omics tooling, and reproducible laboratory automation.
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mt-2 leading-tight">
+            Clinical NGS pipelines, secondary genomics, and reproducible laboratory automation.
           </h1>
 
-          <p class="text-base text-secondary mt-4 max-w-2xl leading-relaxed">
-            Bioinformatics Developer with 2 years of experience across 4,000+ human genome samples in Primary and Secondary Analysis—building automated germline/somatic variant calling, SMN1/SMN2 copy-number determination, Nextflow RNA-Seq, carrier/trio reporting, microbial genome assembly, and FastAPI/Docker/Apptainer platforms.
+          <p class="text-sm sm:text-base text-secondary mt-4 max-w-2xl leading-relaxed">
+            Bioinformatics Developer with 2 years of hands-on experience across 4,000+ human genome samples in Primary and Secondary Analysis—building automated germline/somatic variant calling, gene/exon coverage auditing, microbial genome assembly, and Nextflow/Apptainer/FastAPI platforms (with RNA-Seq and Metagenomics workflows available for early access).
           </p>
 
           <div class="flex flex-wrap items-center gap-2.5 mt-6">
@@ -67,10 +78,10 @@
             </a>
           </div>
 
-          <div id="hero-highlights" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-hairline"></div>
+          <div id="hero-highlights" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-hairline"></div>
         </div>
 
-        <div class="lg:col-span-4">
+        <div class="lg:col-span-4 min-w-0">
           <div class="surface rounded-lg p-5">
             <div class="flex items-center gap-4">
               <img
@@ -108,7 +119,7 @@
     </section>
 
     <!-- Pipelines Workbench -->
-    <section id="pipelines" class="max-w-6xl mx-auto px-5 py-12 border-b border-hairline">
+    <section id="pipelines" class="max-w-6xl mx-auto px-4 sm:px-5 py-10 sm:py-12 border-b border-hairline scroll-mt-14">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
         <div>
           <span class="text-xs mono uppercase tracking-wider accent-text font-medium">Architecture</span>
@@ -133,26 +144,26 @@
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <div id="pipeline-list" class="lg:col-span-4 surface rounded-lg overflow-hidden"></div>
-        <div id="pipeline-inspector" class="lg:col-span-8"></div>
+        <div id="pipeline-list" class="lg:col-span-4 min-w-0 surface rounded-lg overflow-hidden"></div>
+        <div id="pipeline-inspector" class="lg:col-span-8 min-w-0 scroll-mt-16"></div>
       </div>
     </section>
 
     <!-- Experience & Education -->
-    <section id="experience" class="max-w-6xl mx-auto px-5 py-12 border-b border-hairline">
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-5 py-10 sm:py-12 border-b border-hairline scroll-mt-14">
       <div class="mb-6">
         <span class="text-xs mono uppercase tracking-wider accent-text font-medium">Background</span>
         <h2 class="text-2xl font-bold tracking-tight mt-1">Experience &amp; Education</h2>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <div id="experience-list" class="lg:col-span-8"></div>
-        <div id="education-certs" class="lg:col-span-4 space-y-4"></div>
+        <div id="experience-list" class="lg:col-span-8 min-w-0"></div>
+        <div id="education-certs" class="lg:col-span-4 min-w-0 space-y-4"></div>
       </div>
     </section>
 
     <!-- Stack & Clinical Databases -->
-    <section id="skills" class="max-w-6xl mx-auto px-5 py-12 border-b border-hairline">
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-5 py-10 sm:py-12 border-b border-hairline scroll-mt-14">
       <div class="mb-6">
         <span class="text-xs mono uppercase tracking-wider accent-text font-medium">Technical Stack</span>
         <h2 class="text-2xl font-bold tracking-tight mt-1">Tools, Languages &amp; Knowledgebases</h2>
@@ -171,7 +182,7 @@
     </section>
 
     <!-- Repositories -->
-    <section id="repos" class="max-w-6xl mx-auto px-5 py-12 border-b border-hairline">
+    <section id="repos" class="max-w-6xl mx-auto px-4 sm:px-5 py-10 sm:py-12 border-b border-hairline scroll-mt-14">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-xs mono uppercase tracking-wider accent-text font-medium">Open Source</span>
@@ -182,20 +193,19 @@
         </a>
       </div>
 
-      <div id="repos-grid" class="grid md:grid-cols-3 gap-4"></div>
+      <div id="repos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="max-w-6xl mx-auto px-5 py-12">
-      <div class="surface rounded-lg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-5 py-10 sm:py-12 scroll-mt-14">
+      <div class="surface rounded-lg p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 class="text-xl font-bold tracking-tight">Contact</h2>
           <p class="text-sm text-secondary mt-1 max-w-xl">
-            Available for clinical bioinformatics, Nextflow pipeline engineering, and multi-omics software development collaborations.
+            Available for clinical bioinformatics, Nextflow/Apptainer pipeline engineering, and secondary genomics consulting.
           </p>
           <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-secondary">
-            <a href="mailto:sethupathyselvaraj01@gmail.com" class="hover:underline">sethupathyselvaraj01@gmail.com</a>
-            <span>+91 6383824543</span>
+            <a href="mailto:sethupathyselvaraj01@gmail.com" class="hover:underline break-all">sethupathyselvaraj01@gmail.com</a>
             <span>Chennai, India</span>
           </div>
         </div>
