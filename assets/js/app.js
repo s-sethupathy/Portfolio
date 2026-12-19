@@ -114,7 +114,7 @@ function renderCategories() {
       const active = state.activeCategory === c ? 'active' : '';
       return `<button data-cat="${esc(c)}" class="filter-tab ${active} px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5">
         <span>${esc(c)}</span>
-        <span class="mono opacity-70">${count}</span>
+        <span class="tabular-nums opacity-70">${count}</span>
       </button>`;
     })
     .join('');
@@ -146,7 +146,7 @@ function renderPipelineGridAndInspector() {
   if (!list.length) {
     listWrap.innerHTML = `
       <div class="p-6 text-center">
-        <p class="text-sm text-secondary">No pipelines match "<span class="mono">${esc(state.searchQuery)}</span>".</p>
+        <p class="text-sm text-secondary">No pipelines match "<span class="font-medium">${esc(state.searchQuery)}</span>".</p>
         <button id="clear-filter-btn" class="mt-3 px-3 py-1.5 rounded-md btn-secondary text-xs">Reset filters</button>
       </div>`;
     inspectorWrap.innerHTML = `
@@ -177,8 +177,8 @@ function renderPipelineGridAndInspector() {
       return `
       <button data-pipeline-id="${esc(p.id)}" class="pipeline-item ${selected} w-full text-left px-4 py-3.5 block">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] mono text-muted">${esc(p.category)}</span>
-          <span class="text-[11px] mono accent-text">${esc(p.status)}</span>
+          <span class="text-[11px] text-muted font-medium">${esc(p.category)}</span>
+          <span class="text-[11px] accent-text font-medium">${esc(p.status)}</span>
         </div>
         <div class="font-medium text-sm mt-1 leading-snug">${esc(p.title)}</div>
         <div class="text-xs text-muted mt-1 truncate">${esc(p.subtitle)}</div>
@@ -213,7 +213,7 @@ function renderInspector(pipeline, container) {
     <div class="surface rounded-lg p-4 sm:p-6 min-w-0">
       <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-hairline">
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2 text-xs mono text-muted">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
             <span class="accent-text font-medium">${esc(pipeline.status)}</span>
             <span>/</span>
             <span>${esc(pipeline.category)}</span>
@@ -252,7 +252,7 @@ function renderInspector(pipeline, container) {
       ${
         trackNames
           ? `<div class="mt-5">
-              <div class="text-xs mono text-muted uppercase tracking-wider mb-2">Workflow Track</div>
+              <div class="text-xs text-muted uppercase tracking-wider font-medium mb-2">Workflow Track</div>
               <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-md surface-subtle">
                 ${trackNames
                   .map(
@@ -265,9 +265,9 @@ function renderInspector(pipeline, container) {
       }
 
       <div class="mt-6">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs mono text-muted uppercase tracking-wider">Pipeline Stages</span>
-          <span class="text-xs mono text-muted">Click a step to inspect I/O (${stages.length} steps)</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs text-muted uppercase tracking-wider font-medium">Pipeline Stages</span>
+          <span class="text-xs text-muted">Click a step to inspect I/O (${stages.length} steps)</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -276,10 +276,10 @@ function renderInspector(pipeline, container) {
               (st, idx) => `
             <button data-stage-idx="${idx}" class="stage-btn ${idx === stageIdx ? 'active' : ''} rounded-md p-3 text-left">
               <div class="flex items-center gap-2">
-                <span class="text-xs mono font-semibold accent-text">0${esc(st.step)}</span>
+                <span class="text-xs font-semibold accent-text tabular-nums">0${esc(st.step)}</span>
                 <span class="text-xs font-medium leading-snug">${esc(st.name)}</span>
               </div>
-              <div class="text-[11px] text-muted mt-1 truncate mono">${esc((st.tools || []).join(', '))}</div>
+              <div class="text-[11px] text-muted mt-1 truncate">${esc((st.tools || []).join(', '))}</div>
             </button>`
             )
             .join('')}
@@ -290,23 +290,23 @@ function renderInspector(pipeline, container) {
             ? `<div class="mt-4 surface-subtle rounded-md p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-hairline">
                   <h4 class="text-sm font-semibold">
-                    <span class="mono accent-text mr-1.5">Step ${esc(activeStage.step)}</span>
+                    <span class="accent-text mr-1.5 tabular-nums">Step ${esc(activeStage.step)}</span>
                     ${esc(activeStage.name)}
                   </h4>
                   <div class="flex flex-wrap gap-1.5">
                     ${(activeStage.tools || [])
-                      .map((t) => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded mono">${esc(t)}</span>`)
+                      .map((t) => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded">${esc(t)}</span>`)
                       .join('')}
                   </div>
                 </div>
                 <p class="text-xs text-secondary mt-2.5 leading-relaxed">${esc(activeStage.summary)}</p>
                 <div class="grid sm:grid-cols-2 gap-4 mt-3 pt-3 border-t border-hairline text-xs">
                   <div>
-                    <span class="mono text-[10px] uppercase tracking-wider text-muted block">Inputs</span>
+                    <span class="text-[10px] uppercase tracking-wider font-medium text-muted block">Inputs</span>
                     <span class="mt-0.5 block">${esc(activeStage.inputs)}</span>
                   </div>
                   <div>
-                    <span class="mono text-[10px] uppercase tracking-wider text-muted block">Outputs</span>
+                    <span class="text-[10px] uppercase tracking-wider font-medium text-muted block">Outputs</span>
                     <span class="mt-0.5 block">${esc(activeStage.outputs)}</span>
                   </div>
                 </div>
@@ -319,7 +319,7 @@ function renderInspector(pipeline, container) {
         pipeline.cliExample
           ? `<div class="mt-6">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs mono text-muted uppercase tracking-wider">Example Invocation</span>
+                <span class="text-xs text-muted uppercase tracking-wider font-medium">Example Invocation</span>
                 <button id="copy-cli-btn" class="text-xs text-secondary hover:underline inline-flex items-center gap-1.5">
                   <i class="far fa-copy"></i> <span>Copy</span>
                 </button>
@@ -331,7 +331,7 @@ function renderInspector(pipeline, container) {
 
       <div class="mt-5 pt-4 border-t border-hairline flex flex-wrap gap-1.5">
         ${(pipeline.tags || [])
-          .map((t) => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded mono">${esc(t)}</span>`)
+          .map((t) => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded">${esc(t)}</span>`)
           .join('')}
       </div>
     </div>`;
