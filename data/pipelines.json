@@ -4,43 +4,39 @@
     "shortName": "Sethupathy S",
     "title": "Bioinformatics Developer & Clinical Genomics Engineer",
     "headline": "Custom Pipeline Development · Clinical & Research Genomics · Multi-Omics Integration · Python · FastAPI · Nextflow · Docker · Linux",
-    "about": "Bioinformatics Developer building end-to-end clinical and research genomics pipelines, variant interpretation workflows, CNV/SMN1-SMN2 copy-number tools, RNA-Seq automation, gene coverage QC platforms, and reporting systems across Python, FastAPI, Nextflow, SQL, Docker, and Linux.",
+    "about": "Bioinformatics Developer with 2 years of experience across 4,000+ human genome samples in Primary and Secondary Analysis—building end-to-end clinical and research genomics pipelines, variant interpretation workflows, CNV/SMN1-SMN2 copy-number tools, RNA-Seq automation, gene/exon coverage QC platforms, and reporting systems across Python, FastAPI, Nextflow, SQL, Apptainer, Docker, and Linux.",
     "location": "Chennai, Tamil Nadu, India",
     "email": "sethupathyselvaraj01@gmail.com",
     "phone": "+91 6383824543",
-    "github": "https://github.com/s-sethupathy",
-    "linkedin": "https://www.linkedin.com/in/sethupathys",
-    "resumeUrl": "https://drive.google.com/uc?export=download&id=1DuizICFEebZ-g-NKX2-n88qECWLztIsw"
+    "github": "https://github.com/s-sethupathy"
   },
   "highlights": [
-    { "value": "200+", "label": "WES / WGS & Bacterial Samples" },
+    { "value": "4,000+", "label": "Human Genome Samples (Primary & Secondary)" },
+    { "value": "2 Years", "label": "Clinical & NGS Bioinformatics" },
     { "value": "99.7%", "label": "Variant Sanger Concordance" },
-    { "value": "8", "label": "Production & Research Pipelines" },
-    { "value": "150+", "label": "Microbiome Profiles Analyzed" }
+    { "value": "8", "label": "Production & Research Pipelines" }
   ],
   "experience": [
     {
-      "role": "Junior Bioinformatician (Bioinformatics Developer)",
-      "organization": "Clinical Diagnostics & Genomics Laboratory (Undisclosed)",
-      "period": "Jul 2025 – Present",
+      "role": "Bioinformatics Developer · Clinical & Human Genomics",
+      "period": "2 Years Experience",
       "location": "Chennai, Tamil Nadu, India",
-      "type": "Full-time",
+      "type": "Primary & Secondary Analysis",
       "bullets": [
-        "Designed, developed, and maintained end-to-end NGS secondary and tertiary pipelines for variant annotation, interpretation, quality control, and clinical reporting.",
+        "Hands-on experience across 4,000+ human genome (WES/WGS) samples in Primary and Secondary Analysis—spanning BCL/FASTQ QC, alignment, deduplication, variant calling, annotation, and clinical reporting.",
         "Built SMN1/SMN2 copy-number determination workflows and specialized analytical pipelines for genomically complex and paralogous regions.",
-        "Created gene coverage and sequencing QC validation platforms used in routine laboratory workflows.",
+        "Created gene- and exon-level coverage and sequencing QC validation platforms used in routine laboratory workflows.",
         "Developed and maintained reproducible Nextflow RNA-Seq pipelines for transcriptomic profiling.",
         "Built clinical reporting automation for fertility genetics, carrier screening, trio analysis, and pharmacogenomics.",
-        "Engineered scalable internal analytics dashboards and workflow automation services using Python, FastAPI, SQL, Docker, Linux, and Nextflow."
+        "Engineered scalable internal analytics dashboards and workflow automation services using Python, FastAPI, SQL, Apptainer, Docker, Linux, and Nextflow."
       ],
-      "stack": ["Python", "FastAPI", "Nextflow", "Docker", "SQL", "Linux"]
+      "stack": ["Python", "FastAPI", "Nextflow", "Apptainer", "Docker", "SQL", "Linux"]
     },
     {
-      "role": "Bioinformatician (Research Intern)",
-      "organization": "Molecular Oncology & Genomics Research Lab (Undisclosed)",
+      "role": "Bioinformatician (Oncology Genomics Research)",
       "period": "Jul 2024 – Oct 2024",
       "location": "Chennai, Tamil Nadu, India",
-      "type": "Internship",
+      "type": "Research",
       "bullets": [
         "Led computational analysis of glioblastoma multiforme (GBM) tumor vs. matched normal high-throughput sequencing datasets ('From Mutation to Treatment').",
         "Built a somatic variant workflow integrating FastQC, BWA, GATK, and ANNOVAR to identify key driver alterations including EGFR amplifications, TP53, and PTEN mutations.",
@@ -75,9 +71,9 @@
       "category": "Clinical Genomics",
       "status": "Production",
       "badge": "Clinical-Grade",
-      "summary": "Automated germline, somatic, trio, carrier-screening, fertility genetics, and pharmacogenomics NGS pipelines achieving 99.7% Sanger concordance from raw FASTQ to ACMG-ready reports.",
+      "summary": "Automated germline, somatic, trio, carrier-screening, fertility genetics, and pharmacogenomics NGS pipelines spanning 4,000+ human genome samples and achieving 99.7% Sanger concordance from raw FASTQ to ACMG-ready reports.",
       "metrics": [
-        { "label": "Samples Processed", "value": "200+" },
+        { "label": "Samples Processed", "value": "4,000+" },
         { "label": "Sanger Concordance", "value": "99.7%" },
         { "label": "Turnaround", "value": "48 hr" }
       ],

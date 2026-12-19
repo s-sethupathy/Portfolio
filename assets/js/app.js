@@ -377,7 +377,6 @@ function renderExperienceAndCredentials() {
           </div>
           <div class="md:col-span-8">
             <h3 class="text-base font-semibold">${esc(exp.role)}</h3>
-            <div class="text-xs text-secondary mt-0.5">${esc(exp.organization)}</div>
             <ul class="mt-3 space-y-1.5 text-sm text-secondary list-disc pl-4">
               ${exp.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}
             </ul>
