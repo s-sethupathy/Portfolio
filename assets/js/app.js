@@ -656,8 +656,8 @@ function renderOmixHelmSuite() {
           <div class="text-[11px] text-muted mt-2.5 pt-2 border-t border-hairline"><strong>Benchmark:</strong> ${esc(s.results)}</div>
         </div>
         <div class="flex items-center justify-between mt-3 pt-2 border-t border-hairline text-[11px]">
-          <span class="text-muted">Private Source · Public Result</span>
-          <a href="${esc(s.artifactUrl)}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Benchmark JSON &rarr;</a>
+          <span class="text-muted">Private Source · Public Report</span>
+          <a href="${esc(s.artifactUrl)}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Validation Report (PDF) &rarr;</a>
         </div>
       </article>`
     )
@@ -678,8 +678,8 @@ function renderOmixHelmSuite() {
           <div class="text-[11px] text-muted mt-2.5 pt-2 border-t border-hairline"><strong>Validation:</strong> ${esc(s.results)}</div>
         </div>
         <div class="flex items-center justify-between mt-3 pt-2 border-t border-hairline text-[11px]">
-          <span class="text-muted">Private Source · E2E Verified</span>
-          <a href="${esc(s.artifactUrl)}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Result Artifact &rarr;</a>
+          <span class="text-muted">Private Source · Public Report</span>
+          <a href="${esc(s.artifactUrl)}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Validation Report (PDF) &rarr;</a>
         </div>
       </article>`
     )

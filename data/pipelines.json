@@ -384,15 +384,15 @@
     }
   ],
   "databases": [
-    { "name": "ClinVar", "role": "Germline & clinical pathogenicity assertions with review-status curation." },
-    { "name": "gnomAD v3.1", "role": "Population allele frequencies & constraint metrics (pLI, LOEUF) to filter common polymorphisms." },
-    { "name": "COSMIC v97", "role": "Catalogue of somatic mutations in cancer across tumor types and hotspots." },
-    { "name": "OncoKB", "role": "Precision oncology knowledgebase mapping somatic alterations to FDA-recognized therapeutic actionability." },
-    { "name": "CIViC", "role": "Community-curated clinical interpretations of variants in cancer (diagnostic, prognostic, predictive)." },
-    { "name": "dbSNP", "role": "Reference SNP/indel identifier mapping across GRCh38/hg19 builds." },
-    { "name": "OMIM", "role": "Mendelian gene-phenotype associations and inheritance modes for rare-disease WES/WGS." },
-    { "name": "dbNSFP", "role": "Aggregated in silico deleteriousness predictions (SIFT, PolyPhen-2, CADD, REVEL) and conservation." },
-    { "name": "TCGA", "role": "Cancer multi-omics cohort benchmarks for biomarker validation and survival modeling." }
+    { "name": "ClinVar (2026 Monthly Release)", "role": "Monthly archived germline & somatic pathogenicity classifications with integrated MAVE functional assay evidence." },
+    { "name": "gnomAD v4.1", "role": "730,000+ exomes & 76,000+ GRCh38 genomes providing allele frequencies and gene constraint metrics (pLI, LOEUF)." },
+    { "name": "COSMIC v105", "role": "Latest Cancer Gene Census and curated somatic mutation catalogue across tumor types and hotspots." },
+    { "name": "OncoKB v7.8", "role": "FDA-recognized precision oncology knowledgebase spanning 1,040+ genes, actionable alterations, and evidence levels." },
+    { "name": "CIViC (2026 Release)", "role": "Community-curated clinical interpretations covering gene features, fusions, molecular profiles, and actionability." },
+    { "name": "dbSNP Build 157", "role": "~1.2 billion reference SNP identifiers integrated with TOPMed, 1000 Genomes, and gnomAD frequencies (GRCh38)." },
+    { "name": "OMIM (2026 Continuous)", "role": "Daily-updated Mendelian gene-phenotype relationships and inheritance modes for rare-disease genomics." },
+    { "name": "dbNSFP v5.4", "role": "Aggregated functional and deleteriousness predictions (AlphaMissense, REVEL, CADD, SIFT, PolyPhen-2) for human SNVs." },
+    { "name": "TCGA (GDC Harmonized)", "role": "Harmonized pan-cancer multi-omics reference cohorts for biomarker validation and expression modeling." }
   ],
   "giabValidation": {
     "title": "Illumina hap.py Concordance vs. GIAB HG002 Truth Set",
@@ -431,8 +431,8 @@
   },
   "omixhelmSuite": {
     "name": "OmixHelm",
-    "tagline": "Modular Containerized Clinical & Research Genomics Suite (Private Source · Public Validation Results)",
-    "description": "Self-contained Linux CLI and Apptainer/Singularity orchestrator engineered for clinical labs and research cores. Combines signed entitlement gating, dynamic GPU/CPU scheduling, SHA-256 QC audit manifests, executive PDF/HTML reports, and uncapped multi-sheet Excel/TSV deliverables.",
+    "tagline": "Modular Containerized Clinical & Research Genomics Suite (Private Source · Public PDF Reports)",
+    "description": "Self-contained Linux CLI platform engineered for clinical diagnostics labs and research cores. Provides modular entitlement gating, hardware-aware scheduling, automated QC audit sign-off, executive PDF reports, and structured multi-sheet tabular exports while keeping core source code private.",
     "sampleReportUrl": "benchmarks/HG002_report.pdf",
     "cohortReportUrl": "benchmarks/cohort_qc_summary.pdf",
     "modules": [
@@ -441,7 +441,7 @@
         "name": "DeepLocus",
         "status": "Validated End-to-End",
         "scope": "Human WGS & WES Secondary + Clinical Audit",
-        "summary": "Default DeepVariant calling + license-gated HaplotypeCaller/dual mode, Parabricks fq2bam GPU acceleration, target BED vs. off-target variant & coverage comparison, gene/exon depth profiling, and 7 specialized clinical QC sub-modules.",
+        "summary": "Germline and somatic WGS/WES variant analysis with target-vs-off-target stratification, gene/exon coverage auditing, and 7 specialized clinical QC validation modules.",
         "sampleReportUrl": "benchmarks/HG002_report.pdf",
         "cohortReportUrl": "benchmarks/cohort_qc_summary.pdf"
       },
@@ -450,7 +450,7 @@
         "name": "OmixHelm Epigenetics",
         "status": "Validated End-to-End",
         "scope": "ATAC-Seq, ChIP-Seq & Methyl-Seq",
-        "summary": "Poisson local-lambda peak calling, nucleosome periodicity & TSS enrichment QC, 3-letter C->T bisulfite alignment with lambda conversion audit, sliding-window DMR calling, and TF motif/replicate concordance (17 Nextflow tasks in 1m 15s).",
+        "summary": "Chromatin accessibility, regulatory peak, and methylation analysis suite with automated library QC, differential methylation reporting, and regulatory motif validation.",
         "sampleReportUrl": "benchmarks/EPI_ATAC_CTRL1_report.pdf",
         "cohortReportUrl": "benchmarks/epi_cohort_qc_summary.pdf"
       },
@@ -459,7 +459,7 @@
         "name": "OmixHelm RNA-Seq",
         "status": "Validated End-to-End",
         "scope": "Transcriptomics, DGE, Fusions & Splicing",
-        "summary": "Exon-union TPM quantification, strandedness & 5'-to-3' decay audit, median-of-ratios + BH FDR differential expression, intra-cohort purity correlation, and gated chimeric fusion + exon-skipping dPSI detection (15 Nextflow tasks PASS).",
+        "summary": "End-to-end transcriptomic profiling with library integrity auditing, differential gene expression, sample purity checks, and gated fusion/splicing reporting.",
         "sampleReportUrl": "benchmarks/RNA_CASE_1_report.pdf",
         "cohortReportUrl": "benchmarks/rna_cohort_qc_summary.pdf"
       },
@@ -468,7 +468,7 @@
         "name": "OmixHelm Metagenomics",
         "status": "Validated End-to-End",
         "scope": "Shotgun Taxonomic, Decontam, AMR & MAGs",
-        "summary": "Human host-read depletion, 21-mer LCA taxonomic profiling, blank/NTC reagent decontamination, Shannon & Bray-Curtis diversity, and gated AMR gene breadth/RPKM screening + MAG completeness/strain auditing (16 Nextflow tasks PASS).",
+        "summary": "Microbiome profiling suite featuring host background filtering, taxonomic and diversity summaries, negative-control decontamination, and gated AMR/MAG auditing.",
         "sampleReportUrl": "benchmarks/META_GUT_2_report.pdf",
         "cohortReportUrl": "benchmarks/meta_cohort_qc_summary.pdf"
       }
@@ -481,97 +481,97 @@
         "category": "Chromatin Accessibility & Peak QC",
         "dataset": "GIAB chr22 ATAC-seq replicates (EPI_ATAC_CTRL1 / CTRL2)",
         "headline": "FRiP 0.6169 · TSS Enrich 414.67x",
-        "summary": "Calls Poisson local-lambda accessibility peaks, resolves NFR / mono- / di-nucleosome periodicity ratios, computes FRiP and TSS enrichment, and audits chrM contamination.",
-        "results": "EPI_ATAC_CTRL1 FRiP=0.6037 (308.57x TSS) · CTRL2 FRiP=0.6169 (414.67x TSS) · 0.0% chrM · Replicate Peak Jaccard=1.0",
+        "summary": "Evaluates chromatin peak enrichment, library fragment quality, promoter signal, and mitochondrial background across ATAC-seq and ChIP-seq runs.",
+        "results": "EPI_ATAC_CTRL1 FRiP=0.6037 (308.57x TSS) · CTRL2 FRiP=0.6169 (414.67x TSS) · 0.0% chrM · Replicate Overlap=1.0",
         "artifactUrl": "benchmarks/EPI_ATAC_CTRL1_report.pdf"
       },
       {
         "id": "methyl-conversion-dmr",
         "name": "methyl-conversion-dmr",
         "module": "Epigenetics (Gated)",
-        "category": "3-Letter Bisulfite Conversion & DMRs",
-        "dataset": "Directional Methyl-seq control vs. treated + lambda spike-in",
+        "category": "Methylation Conversion & DMRs",
+        "dataset": "Directional Methyl-seq cohort + spike-in control",
         "headline": "2/2 True DMRs (Delta-Beta +/-0.76)",
-        "summary": "Performs 3-letter in-silico C->T/G->A alignment, scores unmethylated lambda conversion %, and detects hyper- and hypomethylated sliding-window DMRs.",
-        "results": "chr22_sub:17000-17500 Hypermethylated (+0.7637, p=0.0) · 86500-87000 Hypomethylated (-0.6667, p=0.0) · Conversion ~97.3%",
-        "artifactUrl": "benchmarks/epi_dmr.json"
+        "summary": "Verifies methylation conversion efficiency against control spike-ins and identifies statistically significant hyper- and hypomethylated regions.",
+        "results": "Hypermethylated DMR (+0.7637, p=0.0) & Hypomethylated DMR (-0.6667, p=0.0) recovered cleanly",
+        "artifactUrl": "benchmarks/methyl_dmr_report.pdf"
       },
       {
         "id": "motif-footprint-audit",
         "name": "motif-footprint-audit",
         "module": "Epigenetics (Gated)",
-        "category": "TF Motif Enrichment & Concordance",
-        "dataset": "Called chromatin peak sequences vs. genomic background",
+        "category": "Regulatory Motif & Replicate QC",
+        "dataset": "GIAB chr22 Chromatin Peak Cohort",
         "headline": "5 Enriched Regulatory Motifs",
-        "summary": "Quantifies IUPAC transcription-factor motif enrichment inside accessibility peaks alongside pairwise replicate Jaccard reproducibility.",
-        "results": "CTCF & YY1 enriched · AP1, SP1 & ETS1 recovered · Pairwise replicate Jaccard=1.0 (CONCORDANT)",
-        "artifactUrl": "benchmarks/epi_motif_footprint.json"
+        "summary": "Screens regulatory peak sets for enriched transcription-factor binding signatures and evaluates inter-replicate peak consistency.",
+        "results": "CTCF, YY1, AP1, SP1 & ETS1 enriched · Pairwise ATAC replicate concordance = 1.00",
+        "artifactUrl": "benchmarks/motif_footprint_report.pdf"
       },
       {
         "id": "rna-strand-genebody-qc",
         "name": "rna-strand-genebody-qc",
         "module": "RNA-Seq",
-        "category": "Exon-Union TPM & Strandedness Audit",
-        "dataset": "4-sample stranded RNA-seq cohort (RNA_CTRL_1/2, RNA_CASE_1/2)",
+        "category": "Expression & Transcript Integrity QC",
+        "dataset": "4-sample stranded RNA-seq cohort",
         "headline": "100% Stranded · 100% Exonic (PASS)",
-        "summary": "Quantifies gene raw counts & TPM, infers protocol strandedness purity, measures rRNA leakage, and computes 5'-to-3' transcript coverage decay ratio.",
-        "results": "4/4 PASS · 100% stranded_forward · 0.0% rRNA · 5'/3' bias 1.09–1.50 across chr22 transcripts",
+        "summary": "Delivers gene expression tables alongside library strandedness verification, rRNA screening, and transcript 5'-to-3' uniformity auditing.",
+        "results": "4/4 PASS · 100% stranded concordance · 0.0% rRNA · 5'/3' ratio 1.09–1.50",
         "artifactUrl": "benchmarks/RNA_CASE_1_report.pdf"
       },
       {
         "id": "rna-diff-expr-purity",
         "name": "rna-diff-expr-purity",
         "module": "RNA-Seq",
-        "category": "Differential Expression & Cohort Purity",
-        "dataset": "Case vs. Control cohort (median-of-ratios + BH FDR)",
+        "category": "Differential Expression & Purity QC",
+        "dataset": "Case vs. Control transcriptome cohort",
         "headline": "2/2 DEGs Recovered · r=0.9961 Purity",
-        "summary": "Computes size-factor normalized expression, Wald z-test BH-adjusted FDR differential genes, and within-condition pairwise log2(TPM) outlier correlation.",
+        "summary": "Identifies statistically significant upregulated and downregulated genes between study groups while flagging intra-cohort sample outliers.",
         "results": "TANGO2 Upregulated (log2FC +2.695, FDR=0.0) · DGCR8 Downregulated (log2FC -2.41, FDR=0.0) · Concordant Purity",
-        "artifactUrl": "benchmarks/rna_de_and_purity.json"
+        "artifactUrl": "benchmarks/rna_de_purity_report.pdf"
       },
       {
         "id": "rna-fusion-splice-audit",
         "name": "rna-fusion-splice-audit",
         "module": "RNA-Seq (Gated)",
-        "category": "Chimeric Gene Fusions & PSI Splicing",
-        "dataset": "RNA-seq cohort BAMs with chimeric reads & exon skipping",
+        "category": "Gene Fusions & Alternative Splicing",
+        "dataset": "Stranded Tumor/Control RNA-seq cohort",
         "headline": "ARVCF::ZDHHC8 Fusion · dPSI -0.869",
-        "summary": "Detects inter- and intra-chromosomal fusion pairs from discordant/split alignments and scores exon Percent Spliced In (dPSI) differential splicing.",
-        "results": "ARVCF::ZDHHC8 HIGH_CONFIDENCE in CASE_1/2 (36 reads each) · RANBP1|exon_2 Exon_Skipping dPSI=-0.869",
-        "artifactUrl": "benchmarks/rna_fusion_splice.json"
+        "summary": "Detects high-confidence gene fusion candidates and differential exon inclusion/skipping events between clinical conditions.",
+        "results": "ARVCF::ZDHHC8 HIGH_CONFIDENCE (36 reads in Case 1 & Case 2) · RANBP1|exon_2 skipping (dPSI=-0.869)",
+        "artifactUrl": "benchmarks/rna_fusion_splice_report.pdf"
       },
       {
         "id": "meta-decontam-diversity",
         "name": "meta-decontam-diversity",
         "module": "Metagenomics",
-        "category": "Host Depletion, K-mer LCA & Kitome QC",
-        "dataset": "2 gut shotgun samples + 1 blank extraction control (META_NTC_BLANK)",
-        "headline": "11.8% Host Depleted · Kitome Flagged",
-        "summary": "Removes host reads, classifies microbial taxa via 21-mer unique LCA, isolates blank-enriched reagent contaminants, and calculates Shannon/Bray-Curtis diversity.",
-        "results": "100% classified · Ralstonia_pickettii flagged (93.75% blank vs 1.30% bio) · Shannon 1.30–1.46",
-        "artifactUrl": "benchmarks/meta_cohort_diversity.json"
+        "category": "Host Removal, Taxonomy & Decontam QC",
+        "dataset": "2 gut shotgun samples + 1 blank negative control",
+        "headline": "11.8% Host Removed · Kitome Flagged",
+        "summary": "Filters host background reads, characterizes taxonomic abundance and community diversity, and flags suspected reagent contaminants using negative controls.",
+        "results": "100% microbial classification · Blank-associated contaminant flagged (93.75% blank vs 1.30% bio)",
+        "artifactUrl": "benchmarks/meta_decontam_diversity_report.pdf"
       },
       {
         "id": "meta-amr-virulence",
         "name": "meta-amr-virulence",
         "module": "Metagenomics (Gated)",
-        "category": "Antimicrobial Resistance Breadth & RPKM",
-        "dataset": "Microbial BAM screening against curated AMR determinants",
+        "category": "Antimicrobial Resistance Profiling",
+        "dataset": "Microbial cohort AMR screening panel",
         "headline": "blaCTX-M-15 DETECTED (91.89% Breadth)",
-        "summary": "Measures reference gene breadth coverage and RPKM abundance across Beta-lactam, Glycopeptide, and multidrug classes.",
-        "results": "META_GUT_2 Beta-lactam blaCTX-M-15 DETECTED at 91.89% breadth (90 reads, 58,696 RPKM)",
-        "artifactUrl": "benchmarks/meta_amr_cohort.json"
+        "summary": "Screens microbiome datasets for clinically actionable antimicrobial resistance determinants and summarizes resistance burden by drug class.",
+        "results": "Beta-lactam blaCTX-M-15 detected at 91.89% breadth in META_GUT_2 with zero false positives in controls",
+        "artifactUrl": "benchmarks/meta_amr_virulence_report.pdf"
       },
       {
         "id": "meta-mag-strain-audit",
         "name": "meta-mag-strain-audit",
         "module": "Metagenomics (Gated)",
-        "category": "MAG Completeness, Contam & Strain Audit",
+        "category": "Genome Bin Completeness & Strain QC",
         "dataset": "12 microbial genome bins across cohort samples",
         "headline": "6 High-Quality · 3 Medium-Quality Bins",
-        "summary": "Grades assembled/reference microbial bins by genomic window completeness, estimated contamination %, and within-species SNV strain heterogeneity.",
-        "results": "Akkermansia_muciniphila 100.0% complete (0.0% contam) · Faecalibacterium_prausnitzii 99.38% complete",
-        "artifactUrl": "benchmarks/meta_mag_audit.json"
+        "summary": "Assesses recovered microbial genome bin completeness, estimated contamination, and strain-level heterogeneity for downstream clinical or research sign-off.",
+        "results": "6 High-Quality bins (up to 100.0% completeness, 0.0% contamination) + 3 Medium-Quality bins",
+        "artifactUrl": "benchmarks/meta_mag_strain_report.pdf"
       }
     ],
     "deeplocusSubmodules": [
@@ -582,75 +582,75 @@
         "runtime": "4.061s",
         "dataset": "GIAB HG002 chr22 BAM (73 target exons)",
         "headline": "98.63% Callable (72/73 exons)",
-        "summary": "Separates total read depth from MAPQ >= 20 unique depth per exon, counts MAPQ=0 and soft-clipped reads, and classifies exons into Callable, Camouflaged, Partial Breadth, and Depth Dropout.",
+        "summary": "Audits targeted clinical exons to highlight dark, camouflaged, partial-breadth, or depth-dropout regions prior to diagnostic variant reporting.",
         "results": "72 Callable · 1 Partial Breadth (RANBP1|exon_6) · 0 Camouflaged · 0 Depth Dropout",
-        "artifactUrl": "benchmarks/HG002.dark_exons.json"
+        "artifactUrl": "benchmarks/dark_exon_audit_report.pdf"
       },
       {
         "id": "ngs-cohort-fingerprint",
         "name": "ngs-cohort-fingerprint",
         "category": "Identity, Sex & Cross-Contamination",
         "runtime": "0.190s",
-        "dataset": "GIAB HG002 + synthetic replicate & unrelated control (3 samples)",
-        "headline": "0.75% Contamination · Swap IBS 1.00",
-        "summary": "Computes autosomal homozygous allelic-imbalance contamination %, chrX/chrY depth & heterozygosity sex inference, and pairwise IBS genotype identity across batches.",
-        "results": "HG002 contam 0.75% · HG002 vs REP IBS=1.0 (Swap Alert) · HG002 vs CTRL IBS=0.3887 (Distinct)",
-        "artifactUrl": "benchmarks/cohort_fingerprint.json"
+        "dataset": "GIAB HG002 + replicate & control panel (3 samples)",
+        "headline": "0.75% Contamination · Swap Alert Verified",
+        "summary": "Verifies intra-batch sample identity, screens for sample swaps or unexpected duplicates, checks sex concordance, and flags cross-sample contamination.",
+        "results": "HG002 contam 0.75% · Duplicate/Swap alert (IBS 1.00) verified against distinct controls (IBS 0.3887)",
+        "artifactUrl": "benchmarks/ngs_cohort_fingerprint_report.pdf"
       },
       {
         "id": "exome-cnv-audit",
         "name": "exome-cnv-audit",
-        "category": "Exon Log2 Depth & BAF CNV Segmentation",
+        "category": "Targeted Exon CNV & Allelic Balance",
         "runtime": "0.183s",
-        "dataset": "GIAB HG002 73 chr22 exons + synthetic 4-exon DEL/DUP fixtures",
-        "headline": "51.49x Median · MAD log2 0.1164",
-        "summary": "Computes cohort/sample median-normalized exon log2 ratios, MAD-scaled Z-scores, adjacent multi-exon CNV segmentation, and germline heterozygous SNV B-allele frequency LOH deviation.",
-        "results": "0 false-positive diploid segments on GIAB HG002 · 100% recovery of 4-exon DEL & DUP benchmarks",
-        "artifactUrl": "benchmarks/HG002.exome_cnv.json"
+        "dataset": "GIAB HG002 73 chr22 exons + 4-exon DEL/DUP benchmarks",
+        "headline": "51.49x Median · 0 False Positives",
+        "summary": "Screens targeted exons for focal deletions, duplications, and allelic-balance shifts with strict control over false-positive baseline noise.",
+        "results": "0 false-positive diploid segments on GIAB HG002 · 100% recovery on multi-exon DEL & DUP benchmarks",
+        "artifactUrl": "benchmarks/exome_cnv_audit_report.pdf"
       },
       {
         "id": "trio-mendel-phase",
         "name": "trio-mendel-phase",
-        "category": "Family Trio Mendelian & Cis/Trans Phasing",
+        "category": "Family Trio Mendelian & Inheritance QC",
         "runtime": "0.174s",
-        "dataset": "GIAB HG002 / HG003 / HG004 curated trio VCF (577 sites)",
+        "dataset": "GIAB HG002 / HG003 / HG004 trio panel (577 sites)",
         "headline": "0.0% Mendelian Violations (PASS)",
-        "summary": "Audits trio inheritance violation rates, flags de novo and AR homozygous candidates, resolves maternal/paternal cis vs. confirmed trans compound-het gene pairs, and intersects HPO phenotypes.",
+        "summary": "Audits family trio Mendelian transmission consistency, prioritizes de novo and recessive candidates, and resolves cis vs. trans compound-het inheritance.",
         "results": "577 sites · 0 Mendelian violations · 1 De novo (TANGO2) · DGCR8 Confirmed Trans Compound-Het",
-        "artifactUrl": "benchmarks/HG002_trio.mendel.json"
+        "artifactUrl": "benchmarks/trio_mendel_phase_report.pdf"
       },
       {
         "id": "dual-caller-diff",
         "name": "dual-caller-diff",
-        "category": "Dual-Caller Concordance & Artifact Stratification",
+        "category": "Consensus Variant Reconciliation",
         "runtime": "0.895s",
-        "dataset": "HG002 pipeline VCF vs. GIAB truth VCF + chr22 FASTA",
+        "dataset": "GIAB HG002 callset vs. reference truth panel",
         "headline": "99.83% GT Concordance (580 sites)",
-        "summary": "Compares primary vs. secondary/truth VCFs for site & genotype concordance and classifies discordant sites across FASTA homopolymer (>=5 bp), low depth, low QUAL, allelic imbalance, and multiallelic context.",
-        "results": "580 concordant · 66.13% Jaccard · Breakdown: 129 High-Conf Unique, 72 Homopolymer, 36 Low-QUAL, 33 Low-DP",
-        "artifactUrl": "benchmarks/HG002.dual_diff.json"
+        "summary": "Reconciles primary and secondary variant callsets and categorizes discordant calls by genomic context and quality attributes for faster review.",
+        "results": "580 concordant sites · 99.83% genotype concordance · Complete discordance stratification",
+        "artifactUrl": "benchmarks/dual_caller_diff_report.pdf"
       },
       {
         "id": "clin-edge-qc",
         "name": "clin-edge-qc",
-        "category": "PGx, chrM NuMT & STR Locus Triage",
+        "category": "PGx, chrM & Repeat Locus Triage",
         "runtime": "0.156s",
-        "dataset": "Clinical PGx diplotype, chrM heteroplasmy & STR repeat profiles",
+        "dataset": "PGx, mitochondrial & repeat expansion profiles",
         "headline": "3-Domain Automated Clinical QC",
-        "summary": "Audits dual-caller PGx star-allele concordance and core-SNP depth gating, flags low-MAPQ low-VAF mitochondrial NuMT artifacts vs. deletion breakpoints, and grades STR expansion intervals.",
-        "results": "PGx CYP2D6 High-Conf / CYP2C19 Discordant / DPYD Low-DP · chrM 410.5x (1 NuMT flagged) · STR C9orf72 Gray-Zone",
-        "artifactUrl": "benchmarks/HG002.clin_edge.json"
+        "summary": "Performs targeted locus quality triage across pharmacogenomics, mitochondrial variants, and clinically actionable short tandem repeat panels.",
+        "results": "PGx loci graded (High-Conf / Discordant / Low-DP) · chrM artifact filtering · STR range triage",
+        "artifactUrl": "benchmarks/clin_edge_qc_report.pdf"
       },
       {
         "id": "kinship-relatedness",
         "name": "kinship-relatedness",
-        "category": "Cohort Kinship Phi & Pedigree Audit",
+        "category": "Cohort Relatedness & Pedigree QC",
         "runtime": "0.180s",
-        "dataset": "5-sample GIAB cohort (10 pairwise comparisons across 977 SNPs)",
+        "dataset": "5-sample GIAB family cohort (10 pairwise checks)",
         "headline": "100% Pedigree Concordance (10 pairs)",
-        "summary": "Computes KING-robust kinship coefficient Phi, IBS0, and IBS2 across shared autosomal SNPs, classifies MZ/Duplicate, Parent-Offspring, Full Sibling, 2nd/3rd Degree, and Unrelated pairs, and detects cryptic relatedness or PED swaps.",
-        "results": "HG002-HG003 Phi=0.2313 (PO) · HG002-HG004 Phi=0.2285 (PO) · HG002-SIB Phi=0.2804 (FS) · UNREL Phi=-0.0204",
-        "artifactUrl": "benchmarks/cohort.kinship.json"
+        "summary": "Confirms reported family pedigree relationships across sequencing cohorts and surfaces cryptic relatedness or sample mix-ups before release.",
+        "results": "Accurate Parent-Offspring, Full-Sibling, and Unrelated classification across all 10 cohort pairs",
+        "artifactUrl": "benchmarks/kinship_relatedness_report.pdf"
       }
     ]
   },

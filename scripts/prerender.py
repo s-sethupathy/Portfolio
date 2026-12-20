@@ -283,8 +283,8 @@ def render_omixhelm_suite(data: dict) -> str:
         f'<p class="text-xs text-secondary mt-2 leading-relaxed">{e(s["summary"])}</p>'
         f'<div class="text-[11px] text-muted mt-2.5 pt-2 border-t border-hairline"><strong>Benchmark:</strong> {e(s["results"])}</div></div>'
         f'<div class="flex items-center justify-between mt-3 pt-2 border-t border-hairline text-[11px]">'
-        f'<span class="text-muted">Private Source · Public Result</span>'
-        f'<a href="{e(s["artifactUrl"])}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Benchmark JSON &rarr;</a>'
+        f'<span class="text-muted">Private Source · Public Report</span>'
+        f'<a href="{e(s["artifactUrl"])}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Validation Report (PDF) &rarr;</a>'
         f'</div></article>'
         for s in suite.get("deeplocusSubmodules", [])
     )
@@ -299,8 +299,8 @@ def render_omixhelm_suite(data: dict) -> str:
         f'<p class="text-xs text-secondary mt-2 leading-relaxed">{e(s["summary"])}</p>'
         f'<div class="text-[11px] text-muted mt-2.5 pt-2 border-t border-hairline"><strong>Validation:</strong> {e(s["results"])}</div></div>'
         f'<div class="flex items-center justify-between mt-3 pt-2 border-t border-hairline text-[11px]">'
-        f'<span class="text-muted">Private Source · E2E Verified</span>'
-        f'<a href="{e(s["artifactUrl"])}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Result Artifact &rarr;</a>'
+        f'<span class="text-muted">Private Source · Public Report</span>'
+        f'<a href="{e(s["artifactUrl"])}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Validation Report (PDF) &rarr;</a>'
         f'</div></article>'
         for s in suite.get("multiOmicsSubmodules", [])
     )
