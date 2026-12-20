@@ -617,6 +617,71 @@ function renderGiabValidation() {
     </div>`;
 }
 
+function renderOmixHelmSuite() {
+  const wrap = qs('#omixhelm-suite-block');
+  if (!wrap || !state.data || !state.data.omixhelmSuite) return;
+  const suite = state.data.omixhelmSuite;
+  const modsHtml = (suite.modules || [])
+    .map(
+      (m) => `
+      <div class="surface rounded-lg p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-sm">${esc(m.name)}</span>
+            <span class="tag-chip text-[11px] px-2 py-0.5 rounded">${esc(m.status)}</span>
+          </div>
+          <div class="text-[11px] text-muted mt-1">${esc(m.scope)}</div>
+          <p class="text-xs text-secondary mt-2 leading-relaxed">${esc(m.summary)}</p>
+        </div>
+      </div>`
+    )
+    .join('');
+
+  const subsHtml = (suite.deeplocusSubmodules || [])
+    .map(
+      (s) => `
+      <article class="surface rounded-lg p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <code class="text-xs font-semibold accent-text">${esc(s.name)}</code>
+            <span class="text-[11px] text-muted mono">${esc(s.runtime)}</span>
+          </div>
+          <div class="text-xs font-semibold mt-1">${esc(s.headline)}</div>
+          <div class="text-[11px] text-muted mt-0.5">${esc(s.category)}</div>
+          <p class="text-xs text-secondary mt-2 leading-relaxed">${esc(s.summary)}</p>
+          <div class="text-[11px] text-muted mt-2.5 pt-2 border-t border-hairline"><strong>Benchmark:</strong> ${esc(s.results)}</div>
+        </div>
+        <div class="flex items-center justify-between mt-3 pt-2 border-t border-hairline text-[11px]">
+          <span class="text-muted">Private Source · Public Result</span>
+          <a href="${esc(s.artifactUrl)}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Benchmark JSON &rarr;</a>
+        </div>
+      </article>`
+    )
+    .join('');
+
+  wrap.innerHTML = `
+    <div class="surface rounded-lg p-5 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-hairline">
+        <div>
+          <h3 class="text-base font-semibold">${esc(suite.name || 'OmixHelm')} Master Orchestrator</h3>
+          <p class="text-xs text-muted mt-0.5">${esc(suite.tagline || '')}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="${esc(suite.sampleReportUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5">
+            <i class="far fa-file-pdf"></i> Sample GIAB Report (PDF)
+          </a>
+          <a href="${esc(suite.cohortReportUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5">
+            <i class="far fa-file-pdf"></i> Cohort Summary (PDF)
+          </a>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-secondary mt-3 leading-relaxed">${esc(suite.description || '')}</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">${modsHtml}</div>
+    </div>
+    <h3 class="text-sm font-semibold mb-3">DeepLocus · 7 Validated Complex-Genomic Engines (Benchmark Results)</h3>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">${subsHtml}</div>`;
+}
+
 function renderCaseStudies() {
   const wrap = qs('#case-studies-grid');
   if (!wrap || !state.data || !state.data.caseStudies) return;
@@ -655,6 +720,7 @@ async function boot() {
     }
     renderHighlights();
     renderGiabValidation();
+    renderOmixHelmSuite();
     renderCaseStudies();
     renderCategories();
     renderPipelineGridAndInspector();

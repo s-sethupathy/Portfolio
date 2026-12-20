@@ -255,6 +255,53 @@ def render_repos(data: dict) -> str:
     )
 
 
+def render_omixhelm_suite(data: dict) -> str:
+    suite = data.get("omixhelmSuite") or {}
+    if not suite:
+        return ""
+    mods_html = "\n".join(
+        f'<div class="surface rounded-lg p-4 flex flex-col justify-between">'
+        f'<div><div class="flex items-center justify-between gap-2">'
+        f'<span class="font-semibold text-sm">{e(m["name"])}</span>'
+        f'<span class="tag-chip text-[11px] px-2 py-0.5 rounded">{e(m["status"])}</span>'
+        f'</div><div class="text-[11px] text-muted mt-1">{e(m["scope"])}</div>'
+        f'<p class="text-xs text-secondary mt-2 leading-relaxed">{e(m["summary"])}</p></div>'
+        f'</div>'
+        for m in suite.get("modules", [])
+    )
+    subs_html = "\n".join(
+        f'<article class="surface rounded-lg p-4 flex flex-col justify-between">'
+        f'<div><div class="flex items-center justify-between gap-2">'
+        f'<code class="text-xs font-semibold accent-text">{e(s["name"])}</code>'
+        f'<span class="text-[11px] text-muted mono">{e(s["runtime"])}</span>'
+        f'</div>'
+        f'<div class="text-xs font-semibold mt-1">{e(s["headline"])}</div>'
+        f'<div class="text-[11px] text-muted mt-0.5">{e(s["category"])}</div>'
+        f'<p class="text-xs text-secondary mt-2 leading-relaxed">{e(s["summary"])}</p>'
+        f'<div class="text-[11px] text-muted mt-2.5 pt-2 border-t border-hairline"><strong>Benchmark:</strong> {e(s["results"])}</div></div>'
+        f'<div class="flex items-center justify-between mt-3 pt-2 border-t border-hairline text-[11px]">'
+        f'<span class="text-muted">Private Source · Public Result</span>'
+        f'<a href="{e(s["artifactUrl"])}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Benchmark JSON &rarr;</a>'
+        f'</div></article>'
+        for s in suite.get("deeplocusSubmodules", [])
+    )
+    return (
+        f'<div class="surface rounded-lg p-5 mb-6">'
+        f'<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-hairline">'
+        f'<div><h3 class="text-base font-semibold">{e(suite.get("name", "OmixHelm"))} Master Orchestrator</h3>'
+        f'<p class="text-xs text-muted mt-0.5">{e(suite.get("tagline", ""))}</p></div>'
+        f'<div class="flex flex-wrap gap-2">'
+        f'<a href="{e(suite.get("sampleReportUrl", ""))}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5"><i class="far fa-file-pdf"></i> Sample GIAB Report (PDF)</a>'
+        f'<a href="{e(suite.get("cohortReportUrl", ""))}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5"><i class="far fa-file-pdf"></i> Cohort Summary (PDF)</a>'
+        f'</div></div>'
+        f'<p class="text-xs sm:text-sm text-secondary mt-3 leading-relaxed">{e(suite.get("description", ""))}</p>'
+        f'<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">{mods_html}</div>'
+        f'</div>'
+        f'<h3 class="text-sm font-semibold mb-3">DeepLocus · 7 Validated Complex-Genomic Engines (Benchmark Results)</h3>'
+        f'<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">{subs_html}</div>'
+    )
+
+
 def replace_block(src: str, tag: str, content: str) -> str:
     pattern = re.compile(
         rf"(<!-- PRERENDER:{tag}:START -->)(.*?)(<!-- PRERENDER:{tag}:END -->)",
@@ -276,6 +323,7 @@ def main() -> None:
     html_src = replace_block(html_src, "HERO_HIGHLIGHTS", render_highlights(data))
     html_src = replace_block(html_src, "CONFIDENTIALITY", e(data["profile"].get("confidentialityNote", "")))
     html_src = replace_block(html_src, "GIAB_VALIDATION", render_giab_validation(data))
+    html_src = replace_block(html_src, "OMIXHELM_SUITE", render_omixhelm_suite(data))
     html_src = replace_block(html_src, "CASE_STUDIES", render_case_studies(data))
     html_src = replace_block(html_src, "PIPELINE_LIST", pipe_list)
     html_src = replace_block(html_src, "PIPELINE_INSPECTOR", pipe_insp)

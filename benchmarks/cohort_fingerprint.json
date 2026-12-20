@@ -1,0 +1,62 @@
+{
+  "sample_count": 3,
+  "swap_alerts_count": 1,
+  "samples": [
+    {
+      "sample_id": "HG002",
+      "autosomal_snps": 647,
+      "hom_sites_for_contamination": 139,
+      "contamination_pct": 0.75,
+      "inferred_sex": "U",
+      "sex_evidence": {
+        "method": "unavailable"
+      }
+    },
+    {
+      "sample_id": "HG002_REP",
+      "autosomal_snps": 574,
+      "hom_sites_for_contamination": 133,
+      "contamination_pct": 11.3,
+      "inferred_sex": "U",
+      "sex_evidence": {
+        "method": "unavailable"
+      }
+    },
+    {
+      "sample_id": "CTRL_UNREL",
+      "autosomal_snps": 709,
+      "hom_sites_for_contamination": 709,
+      "contamination_pct": 0.0,
+      "inferred_sex": "U",
+      "sex_evidence": {
+        "method": "unavailable"
+      }
+    }
+  ],
+  "pairwise_identity": [
+    {
+      "sample_a": "CTRL_UNREL",
+      "sample_b": "HG002",
+      "shared_sites": 647,
+      "exact_gt_matches": 0,
+      "ibs_concordance": 0.3887,
+      "flag": "DISTINCT_INDIVIDUALS"
+    },
+    {
+      "sample_a": "CTRL_UNREL",
+      "sample_b": "HG002_REP",
+      "shared_sites": 572,
+      "exact_gt_matches": 0,
+      "ibs_concordance": 0.3855,
+      "flag": "DISTINCT_INDIVIDUALS"
+    },
+    {
+      "sample_a": "HG002",
+      "sample_b": "HG002_REP",
+      "shared_sites": 572,
+      "exact_gt_matches": 572,
+      "ibs_concordance": 1.0,
+      "flag": "SWAP_OR_DUPLICATE_ALERT"
+    }
+  ]
+}

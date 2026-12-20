@@ -1,0 +1,83 @@
+{
+  "sample_id": "HG002_CLIN_BENCH",
+  "pgx_audit": [
+    {
+      "gene": "CYP2D6",
+      "primary_diplotype": "*1/*4",
+      "secondary_diplotype": "*1/*4",
+      "min_core_snp_depth": 48.0,
+      "qc_grade": "HIGH_CONFIDENCE"
+    },
+    {
+      "gene": "CYP2C19",
+      "primary_diplotype": "*1/*2",
+      "secondary_diplotype": "*1/*17",
+      "min_core_snp_depth": 52.0,
+      "qc_grade": "DISCORDANT_CALLERS"
+    },
+    {
+      "gene": "DPYD",
+      "primary_diplotype": "*1/*2A",
+      "secondary_diplotype": "*1/*2A",
+      "min_core_snp_depth": 14.0,
+      "qc_grade": "LOW_DEPTH_NOCALL"
+    }
+  ],
+  "mtdna_audit": {
+    "chrm_mean_depth": 410.5,
+    "coverage_adequate": true,
+    "variants_total": 2,
+    "suspected_numt_artifacts": 1,
+    "deletions_total": 1,
+    "variants": [
+      {
+        "pos": 7028,
+        "heteroplasmy_pct": 99.1,
+        "mapq": 60,
+        "qc_grade": "HIGH_CONFIDENCE_MTDNA"
+      },
+      {
+        "pos": 3010,
+        "heteroplasmy_pct": 3.8,
+        "mapq": 6,
+        "qc_grade": "SUSPECTED_NUMT"
+      }
+    ],
+    "deletions": [
+      {
+        "breakpoint": "8470-13447",
+        "heteroplasmy_pct": 14.2,
+        "split_reads": 11,
+        "qc_grade": "SUPPORTED_DELETION"
+      }
+    ]
+  },
+  "str_audit": {
+    "loci_evaluated": 3,
+    "expanded_or_intermediate": 1,
+    "low_depth_loci": 1,
+    "loci": [
+      {
+        "locus": "C9orf72",
+        "genotype": "2/28",
+        "max_repeat_units": 28,
+        "locus_coverage": 38.0,
+        "qc_grade": "INTERMEDIATE_GRAY_ZONE"
+      },
+      {
+        "locus": "FMR1",
+        "genotype": "30/30",
+        "max_repeat_units": 30,
+        "locus_coverage": 7.5,
+        "qc_grade": "LOW_LOCUS_DEPTH"
+      },
+      {
+        "locus": "HTT",
+        "genotype": "17/21",
+        "max_repeat_units": 21,
+        "locus_coverage": 42.0,
+        "qc_grade": "NORMAL_RANGE"
+      }
+    ]
+  }
+}

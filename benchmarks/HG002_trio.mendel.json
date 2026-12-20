@@ -1,0 +1,1423 @@
+{
+  "trio": {
+    "proband": "HG002",
+    "father": "HG003",
+    "mother": "HG004"
+  },
+  "variants_evaluated": 577,
+  "mendelian_violations": 0,
+  "mendelian_violation_rate_pct": 0.0,
+  "trio_qc_status": "PASS",
+  "de_novo_candidates": [
+    {
+      "chrom": "chr22",
+      "pos": 20125000,
+      "ref": "C",
+      "alt": "T",
+      "gene": "TANGO2",
+      "hpo_match": false,
+      "proband_gq": 90,
+      "proband_dp": 45
+    }
+  ],
+  "autosomal_recessive_homozygous": [
+    {
+      "chrom": "chr22",
+      "pos": 20000241,
+      "ref": "A",
+      "alt": "C",
+      "gene": "chr22:20000241",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20000994,
+      "ref": "G",
+      "alt": "C",
+      "gene": "chr22:20000994",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20008313,
+      "ref": "G",
+      "alt": "C",
+      "gene": "chr22:20008313",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20008732,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20008732",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20009306,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20009306",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20011641,
+      "ref": "C",
+      "alt": "T",
+      "gene": "chr22:20011641",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20011969,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20011969",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20013427,
+      "ref": "T",
+      "alt": "G",
+      "gene": "chr22:20013427",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20013483,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20013483",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20018621,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20018621",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20019035,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20019035",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20019051,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20019051",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20023207,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20023207",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20024466,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20024466",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20024763,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20024763",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20025445,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20025445",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20026280,
+      "ref": "G",
+      "alt": "C",
+      "gene": "chr22:20026280",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20028451,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20028451",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20029745,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20029745",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20032550,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20032550",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20034975,
+      "ref": "C",
+      "alt": "G",
+      "gene": "chr22:20034975",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20035780,
+      "ref": "T",
+      "alt": "G",
+      "gene": "chr22:20035780",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20036651,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20036651",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20050358,
+      "ref": "G",
+      "alt": "T",
+      "gene": "chr22:20050358",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20057896,
+      "ref": "T",
+      "alt": "C",
+      "gene": "TANGO2",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20077255,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20077255",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20078328,
+      "ref": "A",
+      "alt": "T",
+      "gene": "chr22:20078328",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20080136,
+      "ref": "A",
+      "alt": "G",
+      "gene": "DGCR8",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20080172,
+      "ref": "G",
+      "alt": "C",
+      "gene": "DGCR8",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20094329,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20094329",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20104233,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20104233",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20105603,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20105603",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20110836,
+      "ref": "T",
+      "alt": "G",
+      "gene": "DGCR8",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20116778,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20116778",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20131575,
+      "ref": "C",
+      "alt": "G",
+      "gene": "ZDHHC8",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20131708,
+      "ref": "A",
+      "alt": "G",
+      "gene": "ZDHHC8",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20131722,
+      "ref": "G",
+      "alt": "C",
+      "gene": "ZDHHC8",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20131779,
+      "ref": "A",
+      "alt": "C",
+      "gene": "ZDHHC8",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20131782,
+      "ref": "A",
+      "alt": "C",
+      "gene": "ZDHHC8",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20131790,
+      "ref": "A",
+      "alt": "C",
+      "gene": "ZDHHC8",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20141128,
+      "ref": "T",
+      "alt": "G",
+      "gene": "chr22:20141128",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20154469,
+      "ref": "C",
+      "alt": "G",
+      "gene": "chr22:20154469",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20159684,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20159684",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20159757,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20159757",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20160720,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20160720",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20160760,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20160760",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20165385,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20165385",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20165393,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20165393",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20165409,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20165409",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20168460,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20168460",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20168588,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20168588",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20168892,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20168892",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20170775,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20170775",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20175200,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20175200",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20182390,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20182390",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20185378,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20185378",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20190368,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20190368",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20192932,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20192932",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20193613,
+      "ref": "G",
+      "alt": "T",
+      "gene": "chr22:20193613",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20194461,
+      "ref": "C",
+      "alt": "T",
+      "gene": "chr22:20194461",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20195507,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20195507",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20195822,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20195822",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20195986,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20195986",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20196922,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20196922",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20197054,
+      "ref": "C",
+      "alt": "A",
+      "gene": "chr22:20197054",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20197069,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20197069",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20199608,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20199608",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20204023,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20204023",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20215869,
+      "ref": "T",
+      "alt": "G",
+      "gene": "chr22:20215869",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20217810,
+      "ref": "G",
+      "alt": "T",
+      "gene": "chr22:20217810",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20223826,
+      "ref": "T",
+      "alt": "G",
+      "gene": "chr22:20223826",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20224038,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20224038",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20224042,
+      "ref": "A",
+      "alt": "C",
+      "gene": "chr22:20224042",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20224143,
+      "ref": "G",
+      "alt": "C",
+      "gene": "chr22:20224143",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20229817,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20229817",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20230105,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20230105",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20233466,
+      "ref": "T",
+      "alt": "A",
+      "gene": "chr22:20233466",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20234034,
+      "ref": "T",
+      "alt": "A",
+      "gene": "chr22:20234034",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20235502,
+      "ref": "G",
+      "alt": "T",
+      "gene": "chr22:20235502",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20260335,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20260335",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20270888,
+      "ref": "T",
+      "alt": "G",
+      "gene": "chr22:20270888",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20271100,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20271100",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20271109,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20271109",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20271139,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20271139",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20271161,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20271161",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20271202,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20271202",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20273291,
+      "ref": "G",
+      "alt": "T",
+      "gene": "chr22:20273291",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20273558,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20273558",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20275330,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20275330",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20275984,
+      "ref": "C",
+      "alt": "A",
+      "gene": "chr22:20275984",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20278258,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20278258",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20278347,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20278347",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20281253,
+      "ref": "T",
+      "alt": "A",
+      "gene": "chr22:20281253",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20285270,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20285270",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20286054,
+      "ref": "T",
+      "alt": "C",
+      "gene": "chr22:20286054",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20287088,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20287088",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20287744,
+      "ref": "G",
+      "alt": "A",
+      "gene": "chr22:20287744",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20288861,
+      "ref": "C",
+      "alt": "G",
+      "gene": "chr22:20288861",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20290481,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20290481",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    },
+    {
+      "chrom": "chr22",
+      "pos": 20299567,
+      "ref": "A",
+      "alt": "G",
+      "gene": "chr22:20299567",
+      "inheritance": "Autosomal_Recessive_Homozygous",
+      "hpo_match": false
+    }
+  ],
+  "compound_het_candidates": [
+    {
+      "gene": "CCDC188",
+      "variant_count": 3,
+      "phase_classification": "Unphased_Ambiguous",
+      "hpo_match": false,
+      "variants": [
+        {
+          "chrom": "chr22",
+          "pos": 20148438,
+          "ref": "T",
+          "alt": "C",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20149886,
+          "ref": "T",
+          "alt": "C",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20150582,
+          "ref": "T",
+          "alt": "C",
+          "origin": "maternal"
+        }
+      ]
+    },
+    {
+      "gene": "DGCR8",
+      "variant_count": 10,
+      "phase_classification": "Confirmed_Trans_Compound_Het",
+      "hpo_match": false,
+      "variants": [
+        {
+          "chrom": "chr22",
+          "pos": 20086483,
+          "ref": "A",
+          "alt": "G",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20106762,
+          "ref": "C",
+          "alt": "T",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20108159,
+          "ref": "T",
+          "alt": "C",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20108872,
+          "ref": "A",
+          "alt": "G",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20110645,
+          "ref": "G",
+          "alt": "C",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20110998,
+          "ref": "G",
+          "alt": "A",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20111359,
+          "ref": "T",
+          "alt": "C",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20111808,
+          "ref": "G",
+          "alt": "A",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20130000,
+          "ref": "A",
+          "alt": "G",
+          "origin": "paternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20131000,
+          "ref": "G",
+          "alt": "A",
+          "origin": "maternal"
+        }
+      ]
+    },
+    {
+      "gene": "RANBP1",
+      "variant_count": 10,
+      "phase_classification": "Unphased_Ambiguous",
+      "hpo_match": false,
+      "variants": [
+        {
+          "chrom": "chr22",
+          "pos": 20117296,
+          "ref": "A",
+          "alt": "C",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20117330,
+          "ref": "T",
+          "alt": "G",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20118118,
+          "ref": "A",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20124153,
+          "ref": "C",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20124998,
+          "ref": "T",
+          "alt": "C",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20127355,
+          "ref": "G",
+          "alt": "A",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20127434,
+          "ref": "G",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20127890,
+          "ref": "G",
+          "alt": "A",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20127946,
+          "ref": "G",
+          "alt": "A",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20127987,
+          "ref": "T",
+          "alt": "C",
+          "origin": "maternal"
+        }
+      ]
+    },
+    {
+      "gene": "TANGO2",
+      "variant_count": 18,
+      "phase_classification": "Unphased_Ambiguous",
+      "hpo_match": false,
+      "variants": [
+        {
+          "chrom": "chr22",
+          "pos": 20017181,
+          "ref": "C",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20019189,
+          "ref": "G",
+          "alt": "A",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20021188,
+          "ref": "G",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20048167,
+          "ref": "C",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20054086,
+          "ref": "C",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20054552,
+          "ref": "T",
+          "alt": "G",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20057888,
+          "ref": "A",
+          "alt": "G",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20061817,
+          "ref": "T",
+          "alt": "C",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20061931,
+          "ref": "A",
+          "alt": "G",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20062412,
+          "ref": "A",
+          "alt": "C",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20062878,
+          "ref": "T",
+          "alt": "C",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20065009,
+          "ref": "C",
+          "alt": "G",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20065043,
+          "ref": "G",
+          "alt": "A",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20065259,
+          "ref": "C",
+          "alt": "T",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20065261,
+          "ref": "C",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20066809,
+          "ref": "C",
+          "alt": "A",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20067559,
+          "ref": "G",
+          "alt": "T",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20067577,
+          "ref": "A",
+          "alt": "G",
+          "origin": "ambiguous"
+        }
+      ]
+    },
+    {
+      "gene": "TRMT2A",
+      "variant_count": 6,
+      "phase_classification": "Unphased_Ambiguous",
+      "hpo_match": false,
+      "variants": [
+        {
+          "chrom": "chr22",
+          "pos": 20112229,
+          "ref": "G",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20112368,
+          "ref": "C",
+          "alt": "G",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20113073,
+          "ref": "T",
+          "alt": "C",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20114567,
+          "ref": "T",
+          "alt": "C",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20115489,
+          "ref": "G",
+          "alt": "A",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20115666,
+          "ref": "T",
+          "alt": "C",
+          "origin": "ambiguous"
+        }
+      ]
+    },
+    {
+      "gene": "ZDHHC8",
+      "variant_count": 17,
+      "phase_classification": "Unphased_Ambiguous",
+      "hpo_match": false,
+      "variants": [
+        {
+          "chrom": "chr22",
+          "pos": 20129523,
+          "ref": "T",
+          "alt": "C",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20131255,
+          "ref": "G",
+          "alt": "A",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20131479,
+          "ref": "A",
+          "alt": "G",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20131685,
+          "ref": "G",
+          "alt": "A",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20131738,
+          "ref": "G",
+          "alt": "A",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20139218,
+          "ref": "G",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20140031,
+          "ref": "A",
+          "alt": "G",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20143593,
+          "ref": "G",
+          "alt": "A",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20145449,
+          "ref": "A",
+          "alt": "G",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20145495,
+          "ref": "A",
+          "alt": "C",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20145767,
+          "ref": "T",
+          "alt": "C",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20145778,
+          "ref": "C",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20146624,
+          "ref": "A",
+          "alt": "G",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20146827,
+          "ref": "C",
+          "alt": "A",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20146919,
+          "ref": "T",
+          "alt": "C",
+          "origin": "ambiguous"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20147216,
+          "ref": "C",
+          "alt": "T",
+          "origin": "maternal"
+        },
+        {
+          "chrom": "chr22",
+          "pos": 20147688,
+          "ref": "T",
+          "alt": "C",
+          "origin": "ambiguous"
+        }
+      ]
+    }
+  ]
+}

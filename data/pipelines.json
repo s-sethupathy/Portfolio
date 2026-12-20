@@ -429,6 +429,122 @@
       { "process": "HAPPY_GIAB_BENCHMARK", "realtime": "15.0s", "cpu": "43.8%", "peak_rss": "208.5 MB" }
     ]
   },
+  "omixhelmSuite": {
+    "name": "OmixHelm",
+    "tagline": "Modular Containerized Clinical & Research Genomics Suite (Private Source · Public Validation Results)",
+    "description": "Self-contained Linux CLI and Apptainer/Singularity orchestrator engineered for clinical labs and research cores. Combines signed entitlement gating, dynamic GPU/CPU scheduling, SHA-256 QC audit manifests, executive PDF/HTML reports, and uncapped multi-sheet Excel/TSV deliverables.",
+    "sampleReportUrl": "benchmarks/HG002_report.pdf",
+    "cohortReportUrl": "benchmarks/cohort_qc_summary.pdf",
+    "modules": [
+      {
+        "id": "deeplocus",
+        "name": "DeepLocus",
+        "status": "Production Core",
+        "scope": "Human WGS & WES Secondary + Clinical Audit",
+        "summary": "Default DeepVariant calling + license-gated HaplotypeCaller/dual mode, Parabricks fq2bam GPU acceleration, target BED vs. off-target variant & coverage comparison, gene/exon depth profiling, and 7 specialized clinical genomic QC sub-modules."
+      },
+      {
+        "id": "rna-seq",
+        "name": "OmixHelm RNA-Seq",
+        "status": "Early Access",
+        "scope": "Transcriptomics, DGE & Splicing",
+        "summary": "Under active build with early access: stranded read QC, transcript quantification, DESeq2 differential expression, gene-set enrichment, and batch-effect reporting."
+      },
+      {
+        "id": "metagenomics",
+        "name": "OmixHelm Metagenomics",
+        "status": "Early Access",
+        "scope": "Shotgun & 16S Taxonomic Profiling",
+        "summary": "Under active build with early access: host-read depletion, dual-track assembly + read classification, alpha/beta diversity statistics, and resistance profiling."
+      },
+      {
+        "id": "epigenetics",
+        "name": "OmixHelm Epigenetics",
+        "status": "Roadmap",
+        "scope": "Methylation & Chromatin Profiling",
+        "summary": "Scheduled suite expansion covering bisulfite/enzymatic methylation CpG calling, DMR detection, and ATAC-seq accessibility peaks under the same OmixHelm audit framework."
+      }
+    ],
+    "deeplocusSubmodules": [
+      {
+        "id": "dark-exon-audit",
+        "name": "dark-exon-audit",
+        "category": "Exon Mappability & Callability",
+        "runtime": "4.061s",
+        "dataset": "GIAB HG002 chr22 BAM (73 target exons)",
+        "headline": "98.63% Callable (72/73 exons)",
+        "summary": "Separates total read depth from MAPQ >= 20 unique depth per exon, counts MAPQ=0 and soft-clipped reads, and classifies exons into Callable, Camouflaged, Partial Breadth, and Depth Dropout.",
+        "results": "72 Callable · 1 Partial Breadth (RANBP1|exon_6) · 0 Camouflaged · 0 Depth Dropout",
+        "artifactUrl": "benchmarks/HG002.dark_exons.json"
+      },
+      {
+        "id": "ngs-cohort-fingerprint",
+        "name": "ngs-cohort-fingerprint",
+        "category": "Identity, Sex & Cross-Contamination",
+        "runtime": "0.190s",
+        "dataset": "GIAB HG002 + synthetic replicate & unrelated control (3 samples)",
+        "headline": "0.75% Contamination · Swap IBS 1.00",
+        "summary": "Computes autosomal homozygous allelic-imbalance contamination %, chrX/chrY depth & heterozygosity sex inference, and pairwise IBS genotype identity across batches.",
+        "results": "HG002 contam 0.75% · HG002 vs REP IBS=1.0 (Swap Alert) · HG002 vs CTRL IBS=0.3887 (Distinct)",
+        "artifactUrl": "benchmarks/cohort_fingerprint.json"
+      },
+      {
+        "id": "exome-cnv-audit",
+        "name": "exome-cnv-audit",
+        "category": "Exon Log2 Depth & BAF CNV Segmentation",
+        "runtime": "0.183s",
+        "dataset": "GIAB HG002 73 chr22 exons + synthetic 4-exon DEL/DUP fixtures",
+        "headline": "51.49x Median · MAD log2 0.1164",
+        "summary": "Computes cohort/sample median-normalized exon log2 ratios, MAD-scaled Z-scores, adjacent multi-exon CNV segmentation, and germline heterozygous SNV B-allele frequency LOH deviation.",
+        "results": "0 false-positive diploid segments on GIAB HG002 · 100% recovery of 4-exon DEL & DUP benchmarks",
+        "artifactUrl": "benchmarks/HG002.exome_cnv.json"
+      },
+      {
+        "id": "trio-mendel-phase",
+        "name": "trio-mendel-phase",
+        "category": "Family Trio Mendelian & Cis/Trans Phasing",
+        "runtime": "0.174s",
+        "dataset": "GIAB HG002 / HG003 / HG004 curated trio VCF (577 sites)",
+        "headline": "0.0% Mendelian Violations (PASS)",
+        "summary": "Audits trio inheritance violation rates, flags de novo and AR homozygous candidates, resolves maternal/paternal cis vs. confirmed trans compound-het gene pairs, and intersects HPO phenotypes.",
+        "results": "577 sites · 0 Mendelian violations · 1 De novo (TANGO2) · DGCR8 Confirmed Trans Compound-Het",
+        "artifactUrl": "benchmarks/HG002_trio.mendel.json"
+      },
+      {
+        "id": "dual-caller-diff",
+        "name": "dual-caller-diff",
+        "category": "Dual-Caller Concordance & Artifact Stratification",
+        "runtime": "0.895s",
+        "dataset": "HG002 pipeline VCF vs. GIAB truth VCF + chr22 FASTA",
+        "headline": "99.83% GT Concordance (580 sites)",
+        "summary": "Compares primary vs. secondary/truth VCFs for site & genotype concordance and classifies discordant sites across FASTA homopolymer (>=5 bp), low depth, low QUAL, allelic imbalance, and multiallelic context.",
+        "results": "580 concordant · 66.13% Jaccard · Breakdown: 129 High-Conf Unique, 72 Homopolymer, 36 Low-QUAL, 33 Low-DP",
+        "artifactUrl": "benchmarks/HG002.dual_diff.json"
+      },
+      {
+        "id": "clin-edge-qc",
+        "name": "clin-edge-qc",
+        "category": "PGx, chrM NuMT & STR Locus Triage",
+        "runtime": "0.156s",
+        "dataset": "Clinical PGx diplotype, chrM heteroplasmy & STR repeat profiles",
+        "headline": "3-Domain Automated Clinical QC",
+        "summary": "Audits dual-caller PGx star-allele concordance and core-SNP depth gating, flags low-MAPQ low-VAF mitochondrial NuMT artifacts vs. deletion breakpoints, and grades STR expansion intervals.",
+        "results": "PGx CYP2D6 High-Conf / CYP2C19 Discordant / DPYD Low-DP · chrM 410.5x (1 NuMT flagged) · STR C9orf72 Gray-Zone",
+        "artifactUrl": "benchmarks/HG002.clin_edge.json"
+      },
+      {
+        "id": "kinship-relatedness",
+        "name": "kinship-relatedness",
+        "category": "Cohort Kinship Phi & Pedigree Audit",
+        "runtime": "0.180s",
+        "dataset": "5-sample GIAB cohort (10 pairwise comparisons across 977 SNPs)",
+        "headline": "100% Pedigree Concordance (10 pairs)",
+        "summary": "Computes KING-robust kinship coefficient Phi, IBS0, and IBS2 across shared autosomal SNPs, classifies MZ/Duplicate, Parent-Offspring, Full Sibling, 2nd/3rd Degree, and Unrelated pairs, and detects cryptic relatedness or PED swaps.",
+        "results": "HG002-HG003 Phi=0.2313 (PO) · HG002-HG004 Phi=0.2285 (PO) · HG002-SIB Phi=0.2804 (FS) · UNREL Phi=-0.0204",
+        "artifactUrl": "benchmarks/cohort.kinship.json"
+      }
+    ]
+  },
   "repos": [
     {
       "name": "clinical-wes-wgs-giab-benchmark",
