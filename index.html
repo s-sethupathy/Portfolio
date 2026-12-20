@@ -11,6 +11,33 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- PRERENDER:JSONLD:START -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sethupathy Selvaraj",
+  "jobTitle": "Bioinformatics Developer & Clinical Genomics Engineer",
+  "description": "Bioinformatics Developer with 2 years of experience across 4,000+ human genome samples (~80% WES, ~20% WGS) in Primary and Secondary Analysis—building reproducible clinical and research genomics pipelines, exon-level coverage QC platforms, and Nextflow/Apptainer automation in a CLIA/NABL-aligned environment.",
+  "url": "https://s-sethupathy.github.io/Portfolio/",
+  "email": "sethupathyselvaraj01@gmail.com",
+  "sameAs": [
+    "https://github.com/s-sethupathy"
+  ],
+  "knowsAbout": [
+    "Nextflow DSL2",
+    "Clinical Genomics",
+    "Whole Exome Sequencing (WES)",
+    "Whole Genome Sequencing (WGS)",
+    "Variant Calling",
+    "hap.py GIAB Benchmarking",
+    "Apptainer / Docker",
+    "Python",
+    "FastAPI"
+  ]
+}
+</script>
+<!-- PRERENDER:JSONLD:END -->
 </head>
 <body>
   <!-- Subtle Animated Genomics Background -->
@@ -56,6 +83,8 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-secondary">
+        <a href="#validation" class="hover:underline underline-offset-4">GIAB Validation</a>
+        <a href="#case-studies" class="hover:underline underline-offset-4">Case Studies</a>
         <a href="#pipelines" class="hover:underline underline-offset-4">Pipelines</a>
         <a href="#experience" class="hover:underline underline-offset-4">Experience</a>
         <a href="#skills" class="hover:underline underline-offset-4">Stack</a>
@@ -75,6 +104,8 @@
       </div>
     </div>
     <nav id="mobile-nav" class="hidden md:hidden border-t border-hairline px-5 py-2.5 flex flex-wrap gap-3 text-xs text-secondary">
+      <a href="#validation" class="mobile-nav-link py-1 hover:underline">GIAB Validation</a>
+      <a href="#case-studies" class="mobile-nav-link py-1 hover:underline">Case Studies</a>
       <a href="#pipelines" class="mobile-nav-link py-1 hover:underline">Pipelines</a>
       <a href="#experience" class="mobile-nav-link py-1 hover:underline">Experience</a>
       <a href="#skills" class="mobile-nav-link py-1 hover:underline">Stack</a>
@@ -97,11 +128,20 @@
           </h1>
 
           <p class="text-sm sm:text-base text-secondary mt-4 max-w-2xl leading-relaxed">
-            Bioinformatics Developer with 2 years of hands-on experience across 4,000+ human genome samples in Primary and Secondary Analysis—building automated germline/somatic variant calling, gene/exon coverage auditing, microbial genome assembly, and Nextflow/Apptainer/FastAPI platforms (with RNA-Seq and Metagenomics workflows available for early access).
+            Bioinformatics Developer with 2 years of experience across 4,000+ human genome samples (~80% WES, ~20% WGS) in Primary and Secondary Analysis—building reproducible Nextflow/Apptainer variant calling, exon-level coverage auditing, and FastAPI automation in a CLIA/NABL-aligned clinical environment (with RNA-Seq and Metagenomics available for early access).
+          </p>
+
+          <p id="confidentiality-note" class="mt-3 text-xs text-muted border-l-2 border-hairline pl-3 max-w-2xl">
+            <!-- PRERENDER:CONFIDENTIALITY:START -->
+Employer details and proprietary production code are confidential. The benchmarks and repositories below are public re-implementations validated on open GIAB reference datasets.
+<!-- PRERENDER:CONFIDENTIALITY:END -->
           </p>
 
           <div class="flex flex-wrap items-center gap-2.5 mt-6">
-            <a href="#pipelines" class="btn-primary px-4 py-2 rounded-md text-sm font-medium inline-flex items-center gap-2">
+            <a href="#validation" class="btn-primary px-4 py-2 rounded-md text-sm font-medium inline-flex items-center gap-2">
+              View GIAB Benchmark
+            </a>
+            <a href="#pipelines" class="btn-secondary px-3.5 py-2 rounded-md text-sm font-medium inline-flex items-center gap-2">
               Browse Pipelines
             </a>
             <a href="https://github.com/s-sethupathy" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3.5 py-2 rounded-md text-sm font-medium inline-flex items-center gap-2">
@@ -112,7 +152,14 @@
             </a>
           </div>
 
-          <div id="hero-highlights" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-hairline"></div>
+          <div id="hero-highlights" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-hairline">
+            <!-- PRERENDER:HERO_HIGHLIGHTS:START -->
+<div class="py-2 sm:py-3 sm:pr-4"><div class="text-xl sm:text-2xl font-semibold tracking-tight">4,000+</div><div class="text-xs text-muted mt-0.5">Human Genomes (~80% WES / 20% WGS)</div></div>
+<div class="py-2 sm:py-3 sm:pr-4"><div class="text-xl sm:text-2xl font-semibold tracking-tight">2 Years</div><div class="text-xs text-muted mt-0.5">CLIA/NABL-Aligned Workflows</div></div>
+<div class="py-2 sm:py-3 sm:pr-4"><div class="text-xl sm:text-2xl font-semibold tracking-tight">~45–60%</div><div class="text-xs text-muted mt-0.5">Faster Batch Turnaround</div></div>
+<div class="py-2 sm:py-3 sm:pr-4"><div class="text-xl sm:text-2xl font-semibold tracking-tight">GIAB HG002</div><div class="text-xs text-muted mt-0.5">Public hap.py Validated</div></div>
+<!-- PRERENDER:HERO_HIGHLIGHTS:END -->
+          </div>
         </div>
 
         <div class="lg:col-span-4 min-w-0">
@@ -152,6 +199,41 @@
       </div>
     </section>
 
+    <!-- Public GIAB Benchmark & Validation -->
+    <section id="validation" class="max-w-6xl mx-auto px-4 sm:px-5 py-10 sm:py-12 border-b border-hairline scroll-mt-14">
+      <div class="mb-6">
+        <span class="text-xs uppercase tracking-wider accent-text font-semibold">Open Validation</span>
+        <h2 class="text-2xl font-bold tracking-tight mt-1">Public GIAB HG002 Benchmark (`hap.py`)</h2>
+        <p class="text-sm text-secondary mt-1">Reproducible public Nextflow DSL2 implementation benchmarked against Genome in a Bottle truth sets with real runtime and resource traces.</p>
+      </div>
+      <div id="giab-validation-block">
+        <!-- PRERENDER:GIAB_VALIDATION:START -->
+<div class="grid lg:grid-cols-12 gap-6"><div class="lg:col-span-7 min-w-0 surface rounded-lg p-5"><div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline"><div><h3 class="text-sm font-semibold">Illumina hap.py Concordance vs. GIAB HG002 Truth Set</h3><p class="text-xs text-muted mt-0.5">GIAB HG002 (GRCh38 chr22:20000000-20300000 · PASS filter · 51.61x exon depth · 88.87% post-trim Q30)</p></div><a href="https://github.com/s-sethupathy/clinical-wes-wgs-giab-benchmark" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1 rounded text-xs font-medium inline-flex items-center gap-1.5"><i class="fab fa-github"></i> Benchmark Repo</a></div><div class="overflow-x-auto mt-3"><table class="w-full text-xs border-collapse"><thead><tr class="border-b border-hairline text-muted text-left"><th class="py-2 px-3">Type</th><th class="py-2 px-3 text-right">Truth</th><th class="py-2 px-3 text-right">TP</th><th class="py-2 px-3 text-right">FN</th><th class="py-2 px-3 text-right">FP</th><th class="py-2 px-3 text-right">Recall</th><th class="py-2 px-3 text-right">Precision</th><th class="py-2 px-3 text-right">F1</th></tr></thead><tbody class="divide-y divide-zinc-200 dark:divide-zinc-800"><tr><td class="py-2 px-3 font-medium">SNP</td><td class="py-2 px-3 text-right tabular-nums">556</td><td class="py-2 px-3 text-right tabular-nums">555</td><td class="py-2 px-3 text-right tabular-nums">1</td><td class="py-2 px-3 text-right tabular-nums">2</td><td class="py-2 px-3 text-right tabular-nums font-semibold accent-text">99.82%</td><td class="py-2 px-3 text-right tabular-nums font-semibold accent-text">99.64%</td><td class="py-2 px-3 text-right tabular-nums font-semibold">99.73%</td></tr>
+<tr><td class="py-2 px-3 font-medium">INDEL</td><td class="py-2 px-3 text-right tabular-nums">58</td><td class="py-2 px-3 text-right tabular-nums">56</td><td class="py-2 px-3 text-right tabular-nums">2</td><td class="py-2 px-3 text-right tabular-nums">1</td><td class="py-2 px-3 text-right tabular-nums font-semibold accent-text">96.55%</td><td class="py-2 px-3 text-right tabular-nums font-semibold accent-text">98.25%</td><td class="py-2 px-3 text-right tabular-nums font-semibold">97.39%</td></tr></tbody></table></div></div><div class="lg:col-span-5 min-w-0 surface rounded-lg p-5"><h3 class="text-sm font-semibold pb-3 border-b border-hairline">Nextflow Execution Trace (1m 57s on 2 CPUs)</h3><div class="overflow-x-auto mt-3"><table class="w-full text-xs border-collapse"><thead><tr class="border-b border-hairline text-muted text-left"><th class="py-1.5 px-3">Process</th><th class="py-1.5 px-3 text-right">Wall</th><th class="py-1.5 px-3 text-right">%CPU</th><th class="py-1.5 px-3 text-right">Peak RSS</th></tr></thead><tbody class="divide-y divide-zinc-200 dark:divide-zinc-800"><tr><td class="py-1.5 px-3 font-medium">FASTP_TRIM</td><td class="py-1.5 px-3 text-right tabular-nums">48.0s</td><td class="py-1.5 px-3 text-right tabular-nums">97.2%</td><td class="py-1.5 px-3 text-right tabular-nums">65.1 MB</td></tr>
+<tr><td class="py-1.5 px-3 font-medium">BWA_ALIGN_MARKDUP</td><td class="py-1.5 px-3 text-right tabular-nums">28.1s</td><td class="py-1.5 px-3 text-right tabular-nums">126.5%</td><td class="py-1.5 px-3 text-right tabular-nums">172.3 MB</td></tr>
+<tr><td class="py-1.5 px-3 font-medium">MOSDEPTH_COVERAGE</td><td class="py-1.5 px-3 text-right tabular-nums">2.7s</td><td class="py-1.5 px-3 text-right tabular-nums">61.5%</td><td class="py-1.5 px-3 text-right tabular-nums">200.7 MB</td></tr>
+<tr><td class="py-1.5 px-3 font-medium">BCFTOOLS_CALL_NORM</td><td class="py-1.5 px-3 text-right tabular-nums">10.3s</td><td class="py-1.5 px-3 text-right tabular-nums">78.9%</td><td class="py-1.5 px-3 text-right tabular-nums">116.1 MB</td></tr>
+<tr><td class="py-1.5 px-3 font-medium">HAPPY_GIAB_BENCHMARK</td><td class="py-1.5 px-3 text-right tabular-nums">15.0s</td><td class="py-1.5 px-3 text-right tabular-nums">43.8%</td><td class="py-1.5 px-3 text-right tabular-nums">208.5 MB</td></tr></tbody></table></div></div></div>
+<!-- PRERENDER:GIAB_VALIDATION:END -->
+      </div>
+    </section>
+
+    <!-- Architecture Case Studies -->
+    <section id="case-studies" class="max-w-6xl mx-auto px-4 sm:px-5 py-10 sm:py-12 border-b border-hairline scroll-mt-14">
+      <div class="mb-6">
+        <span class="text-xs uppercase tracking-wider accent-text font-semibold">Engineering Notes</span>
+        <h2 class="text-2xl font-bold tracking-tight mt-1">Generalized Architecture Case Studies</h2>
+        <p class="text-sm text-secondary mt-1">Design trade-offs, batch-throughput patterns, and lessons from clinical genomics environments (anonymized, zero confidential details).</p>
+      </div>
+      <div id="case-studies-grid" class="grid md:grid-cols-3 gap-5">
+        <!-- PRERENDER:CASE_STUDIES:START -->
+<article class="surface rounded-lg p-5 flex flex-col justify-between"><div><div class="text-[11px] uppercase tracking-wider accent-text font-semibold">Clinical diagnostics lab environment · Batches of 16–48 samples</div><h3 class="text-base font-semibold mt-1">Germline WES &amp; WGS Secondary Pipeline Modernization</h3><dl class="mt-3.5 space-y-2.5 text-xs text-secondary leading-relaxed"><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Problem</dt><dd class="mt-0.5">Sequential shell scripts across high-volume WES (~80%) and WGS (~20%) batches created inconsistent software states, slow queue throughput, and manual sample-tracking overhead.</dd></div><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Architecture</dt><dd class="mt-0.5">Designed a containerized Nextflow DSL2 workflow combining automated adapter/quality trimming, BWA-MEM2 (with optional GPU fq2bam fast-path), duplicate marking, variant calling, and a SHA-256 audit manifest.</dd></div><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Trade-offs</dt><dd class="mt-0.5">Balanced Apptainer/Docker image portability against local GPU hardware acceleration by gating GPU execution dynamically based on host NVIDIA detection, ensuring identical outputs on CPU-only clusters.</dd></div><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Lessons</dt><dd class="mt-0.5">Automated pre- vs. post-trimming Q30/retention gates and deterministic lockfiles catch sample-prep anomalies upfront and eliminated ~45–60% of batch turnaround bottlenecks.</dd></div></dl></div></article>
+<article class="surface rounded-lg p-5 flex flex-col justify-between"><div><div class="text-[11px] uppercase tracking-wider accent-text font-semibold">Targeted clinical panels &amp; WES validation workflows</div><h3 class="text-base font-semibold mt-1">Automated Exon-Level Coverage &amp; Target BED Auditing</h3><dl class="mt-3.5 space-y-2.5 text-xs text-secondary leading-relaxed"><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Problem</dt><dd class="mt-0.5">High sample-wide mean depth (&gt;100x WES) frequently masks localized coverage dropouts inside clinically critical exons, while monolithic multi-page QC HTMLs slow analyst sign-off.</dd></div><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Architecture</dt><dd class="mt-0.5">Built automated per-exon depth profiling paired with on-target, flanking buffer, and off-target variant/coverage stratification—splitting compact executive PDF sign-off reports from full uncapped multi-sheet Excel/TSV deliverables.</dd></div><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Trade-offs</dt><dd class="mt-0.5">Capped executive PDF tables to flagged low-coverage genes/exons while keeping complete raw coordinates in structured spreadsheets, prioritizing fast clinical review without losing full auditability.</dd></div><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Lessons</dt><dd class="mt-0.5">Separating pass/warn/fail gate visualization from raw exon tables cut routine analyst QC review time by ~70% and standardized release-with-review decisions.</dd></div></dl></div></article>
+<article class="surface rounded-lg p-5 flex flex-col justify-between"><div><div class="text-[11px] uppercase tracking-wider accent-text font-semibold">Open-data verification · Nextflow DSL2 + hap.py</div><h3 class="text-base font-semibold mt-1">Reproducible GIAB HG002 Public Validation Benchmark</h3><dl class="mt-3.5 space-y-2.5 text-xs text-secondary leading-relaxed"><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Problem</dt><dd class="mt-0.5">Proprietary clinical production pipelines cannot be shared publicly under NDA, making independent technical verification difficult for external teams and recruiters.</dd></div><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Architecture</dt><dd class="mt-0.5">Re-implemented the core secondary workflow as a standalone open Nextflow DSL2 repository executed end-to-end on public GIAB HG002 paired-end reads and evaluated against GIAB high-confidence truth sets with Illumina hap.py.</dd></div><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Trade-offs</dt><dd class="mt-0.5">Scoped the public dataset to an open chr22 exon/high-confidence subset so any engineer can clone, execute locally on 4 CPU cores in minutes, and inspect real Nextflow DAG and trace metrics.</dd></div><div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Lessons</dt><dd class="mt-0.5">Publishing exact Nextflow resource traces alongside hap.py precision/recall/F1 tables provides concrete, verifiable evidence of pipeline correctness with zero NDA exposure.</dd></div></dl></div></article>
+<!-- PRERENDER:CASE_STUDIES:END -->
+      </div>
+    </section>
+
     <!-- Pipelines Workbench -->
     <section id="pipelines" class="max-w-6xl mx-auto px-4 sm:px-5 py-10 sm:py-12 border-b border-hairline scroll-mt-14">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
@@ -178,8 +260,19 @@
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <div id="pipeline-list" class="lg:col-span-4 min-w-0 surface rounded-lg overflow-hidden"></div>
-        <div id="pipeline-inspector" class="lg:col-span-8 min-w-0 scroll-mt-16"></div>
+        <div id="pipeline-list" class="lg:col-span-4 min-w-0 surface rounded-lg overflow-hidden">
+          <!-- PRERENDER:PIPELINE_LIST:START -->
+<button data-pipeline-id="clinical-variant-calling" class="pipeline-item active w-full text-left px-4 py-3.5 block"><div class="flex items-center justify-between gap-2"><span class="text-[11px] text-muted font-medium">Clinical Genomics</span><span class="text-[11px] accent-text font-medium">Production</span></div><div class="font-medium text-sm mt-1 leading-snug">Clinical Variant Calling, Trio &amp; Carrier Workflows</div><div class="text-xs text-muted mt-1 truncate">nf-core/sarek, NVIDIA Parabricks &amp; Custom Nextflow DSL2</div></button>
+<button data-pipeline-id="nextflow-rnaseq" class="pipeline-item  w-full text-left px-4 py-3.5 block"><div class="flex items-center justify-between gap-2"><span class="text-[11px] text-muted font-medium">Clinical Genomics</span><span class="text-[11px] accent-text font-medium">Early Access</span></div><div class="font-medium text-sm mt-1 leading-snug">Reproducible Nextflow RNA-Seq Pipeline</div><div class="text-xs text-muted mt-1 truncate">Automated Transcriptomic Quantification &amp; Differential Expression</div></button>
+<button data-pipeline-id="bacterial-genome-assembly" class="pipeline-item  w-full text-left px-4 py-3.5 block"><div class="flex items-center justify-between gap-2"><span class="text-[11px] text-muted font-medium">Microbial &amp; Metagenomics</span><span class="text-[11px] accent-text font-medium">Production</span></div><div class="font-medium text-sm mt-1 leading-snug">Bacterial Genome Assembly Pipeline</div><div class="text-xs text-muted mt-1 truncate">nf-core/bacaas De Novo Assembly, Polishing &amp; Annotation</div></button>
+<button data-pipeline-id="metagenomics-dual-track" class="pipeline-item  w-full text-left px-4 py-3.5 block"><div class="flex items-center justify-between gap-2"><span class="text-[11px] text-muted font-medium">Microbial &amp; Metagenomics</span><span class="text-[11px] accent-text font-medium">Early Access</span></div><div class="font-medium text-sm mt-1 leading-snug">Dual-Track Metagenomics Pipeline</div><div class="text-xs text-muted mt-1 truncate">16S rRNA Amplicon &amp; Shotgun Metagenomic Workflows</div></button>
+<!-- PRERENDER:PIPELINE_LIST:END -->
+        </div>
+        <div id="pipeline-inspector" class="lg:col-span-8 min-w-0 scroll-mt-16">
+          <!-- PRERENDER:PIPELINE_INSPECTOR:START -->
+<div class="surface rounded-lg p-4 sm:p-6 min-w-0"><div class="pb-4 border-b border-hairline"><div class="text-xs text-muted"><span class="accent-text font-medium">Production</span> / Clinical Genomics</div><h3 class="text-lg sm:text-xl font-semibold mt-1">Clinical Variant Calling, Trio &amp; Carrier Workflows</h3><p class="text-xs sm:text-sm text-secondary mt-0.5">nf-core/sarek, NVIDIA Parabricks &amp; Custom Nextflow DSL2</p></div><p class="text-sm text-secondary mt-4">Automated germline, somatic, trio, carrier-screening, fertility genetics, and pharmacogenomics NGS pipelines spanning 4,000+ human genome samples from raw FASTQ to ACMG-ready reports.</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5 py-4 border-y border-hairline"><div><div class="text-base font-semibold">4,000+</div><div class="text-xs text-muted">Samples Processed</div></div><div><div class="text-base font-semibold">WES / WGS</div><div class="text-xs text-muted">Scope</div></div><div><div class="text-base font-semibold">48 hr</div><div class="text-xs text-muted">Turnaround</div></div></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-5"><div class="stage-btn rounded-md p-3 text-left"><div class="flex items-center gap-2"><span class="text-xs font-semibold accent-text tabular-nums">01</span><span class="text-xs font-medium leading-snug">Input &amp; Read QC</span></div><div class="text-[11px] text-muted mt-1">Ingest paired-end WES/WGS FASTQ files, verify sample manifests, and evaluate base quality and adapter metrics.</div></div><div class="stage-btn rounded-md p-3 text-left"><div class="flex items-center gap-2"><span class="text-xs font-semibold accent-text tabular-nums">02</span><span class="text-xs font-medium leading-snug">Alignment &amp; Preprocessing</span></div><div class="text-[11px] text-muted mt-1">Align reads to GRCh38 with BWA-MEM2 or GPU-accelerated Parabricks fq2bam, mark duplicates, and run GATK BQSR.</div></div><div class="stage-btn rounded-md p-3 text-left"><div class="flex items-center gap-2"><span class="text-xs font-semibold accent-text tabular-nums">03</span><span class="text-xs font-medium leading-snug">Multi-Caller Discovery &amp; Trio Calling</span></div><div class="text-[11px] text-muted mt-1">Run germline (HaplotypeCaller, Strelka2, DeepVariant), somatic (Mutect2, Strelka2), and trio/carrier inheritance workflows.</div></div><div class="stage-btn rounded-md p-3 text-left"><div class="flex items-center gap-2"><span class="text-xs font-semibold accent-text tabular-nums">04</span><span class="text-xs font-medium leading-snug">Filtration &amp; Clinical Annotation</span></div><div class="text-[11px] text-muted mt-1">Apply GATK VQSR / HardFiltering and annotate variants against ClinVar, gnomAD, COSMIC, OncoKB, and pharmacogenomic panels.</div></div><div class="stage-btn rounded-md p-3 text-left"><div class="flex items-center gap-2"><span class="text-xs font-semibold accent-text tabular-nums">05</span><span class="text-xs font-medium leading-snug">SV, CNV &amp; Oncology Biomarkers</span></div><div class="text-[11px] text-muted mt-1">Call structural variants and copy-number changes alongside TMB and MSI scoring for precision oncology.</div></div><div class="stage-btn rounded-md p-3 text-left"><div class="flex items-center gap-2"><span class="text-xs font-semibold accent-text tabular-nums">06</span><span class="text-xs font-medium leading-snug">Automated Clinical Reporting</span></div><div class="text-[11px] text-muted mt-1">Generate structured ACMG-classified variant summaries, coverage audits, and MultiQC reports.</div></div></div></div>
+<!-- PRERENDER:PIPELINE_INSPECTOR:END -->
+        </div>
       </div>
     </section>
 
@@ -191,8 +284,17 @@
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <div id="experience-list" class="lg:col-span-8 min-w-0"></div>
-        <div id="education-certs" class="lg:col-span-4 min-w-0 space-y-4"></div>
+        <div id="experience-list" class="lg:col-span-8 min-w-0">
+          <!-- PRERENDER:EXPERIENCE_LIST:START -->
+<div class="py-6 first:pt-0 border-b border-hairline last:border-b-0"><div class="grid md:grid-cols-12 gap-4"><div class="md:col-span-4"><div class="text-xs text-muted">2 Years Experience</div><div class="text-xs text-muted mt-1">Primary &amp; Secondary Analysis · Chennai, Tamil Nadu, India</div></div><div class="md:col-span-8"><h3 class="text-base font-semibold">Bioinformatics Developer · Clinical &amp; Human Genomics</h3><div class="text-xs text-secondary mt-0.5">Clinical diagnostics lab, India (CLIA/NABL-aligned environment)</div><ul class="mt-3 space-y-1.5 text-sm text-secondary list-disc pl-4"><li>Processed 4,000+ human genome samples (~80% WES, ~20% WGS; typical sequencing batches of 16–48 samples) across Primary and Secondary Analysis—from BCL/FASTQ QC through alignment, deduplication, variant calling, and annotation.</li><li>Reduced secondary analysis turnaround by ~45–60% per sequencing batch by replacing manual script chains with parallelized Nextflow DSL2 and containerized execution.</li><li>Automated gene- and exon-level coverage auditing and on-target/off-target QC summaries, reducing manual analyst QC review time by ~70%.</li><li>Built clinical reporting automation supporting carrier screening, fertility genetics, trio analysis, and pharmacogenomics.</li><li>Developing containerized Nextflow RNA-Seq and dual-track metagenomics workflows (under production build with early access).</li></ul><div class="flex flex-wrap gap-1.5 mt-3.5"><span class="tag-chip text-[11px] px-2 py-0.5 rounded">Python</span><span class="tag-chip text-[11px] px-2 py-0.5 rounded">FastAPI</span><span class="tag-chip text-[11px] px-2 py-0.5 rounded">Nextflow</span><span class="tag-chip text-[11px] px-2 py-0.5 rounded">Apptainer</span><span class="tag-chip text-[11px] px-2 py-0.5 rounded">Docker</span><span class="tag-chip text-[11px] px-2 py-0.5 rounded">SQL</span><span class="tag-chip text-[11px] px-2 py-0.5 rounded">Linux</span></div></div></div></div>
+<!-- PRERENDER:EXPERIENCE_LIST:END -->
+        </div>
+        <div id="education-certs" class="lg:col-span-4 min-w-0 space-y-4">
+          <!-- PRERENDER:EDUCATION_CERTS:START -->
+<div class="surface rounded-lg p-5"><div class="text-xs text-muted">Sep 2021 – Apr 2025 · Grade: A</div><h3 class="text-sm font-semibold mt-1">Bachelor&#x27;s Degree in Biotechnology</h3><div class="text-xs text-secondary mt-0.5">Bharath Institute of Higher Education and Research (Bharath University)</div><p class="text-xs text-muted mt-2.5 leading-relaxed">Coursework spanning genetic engineering, molecular biology, microbiology, bioinformatics, and statistical biological data analysis.</p></div>
+<div class="surface rounded-lg p-5"><div class="text-xs text-muted">Certification · Jan 2025</div><h3 class="text-sm font-semibold mt-1">Python For Data Science</h3><div class="text-xs text-secondary mt-0.5">Udemy · ID: UC-Baf65659-5977-4576-a43c-b456c1e52b82</div><p class="text-xs text-muted mt-2.5 leading-relaxed">Data manipulation, statistical analysis, and scientific visualization using Pandas, NumPy, and Matplotlib.</p></div>
+<!-- PRERENDER:EDUCATION_CERTS:END -->
+        </div>
       </div>
     </section>
 
@@ -203,7 +305,14 @@
         <h2 class="text-2xl font-bold tracking-tight mt-1">Tools, Languages &amp; Knowledgebases</h2>
       </div>
 
-      <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- PRERENDER:SKILLS_GRID:START -->
+<div class="surface rounded-lg p-5"><h3 class="text-sm font-semibold pb-2.5 border-b border-hairline">Clinical &amp; Applied Genomics</h3><ul class="mt-3 space-y-2 text-xs text-secondary"><li class="leading-relaxed">Germline &amp; Somatic Variant Calling (GATK, Mutect2, Strelka2, DeepVariant, FreeBayes)</li><li class="leading-relaxed">CNV/SV Detection (CNVkit, Manta, DELLY), TMB &amp; MSI Profiling (TIDE)</li><li class="leading-relaxed">Exon- &amp; Gene-Level Coverage QC, Target BED Comparison &amp; Audit Reporting</li><li class="leading-relaxed">Fertility Genetics, Carrier Screening, Trio Analysis &amp; Pharmacogenomics</li></ul></div>
+<div class="surface rounded-lg p-5"><h3 class="text-sm font-semibold pb-2.5 border-b border-hairline">Bioinformatics &amp; NGS Stack</h3><ul class="mt-3 space-y-2 text-xs text-secondary"><li class="leading-relaxed">Alignment &amp; BAM/VCF: BWA-MEM2, Parabricks, SAMtools, BCFtools, BEDTools, Picard</li><li class="leading-relaxed">Annotation: Ensembl VEP, SnpEff, ANNOVAR</li><li class="leading-relaxed">Microbial &amp; Metagenomics: SPAdes, Unicycler, Bakta, Prokka, QIIME2, DADA2, Kraken2, MetaPhlAn4, HUMAnN3</li><li class="leading-relaxed">QC &amp; Visualization: FastQC, MultiQC, QUAST, BUSCO, IGV, VCFtools, BLAST</li></ul></div>
+<div class="surface rounded-lg p-5"><h3 class="text-sm font-semibold pb-2.5 border-b border-hairline">Software Engineering &amp; Data</h3><ul class="mt-3 space-y-2 text-xs text-secondary"><li class="leading-relaxed">Python (FastAPI, BioPython, Pandas, NumPy, Matplotlib, Plotly, Streamlit, Flask)</li><li class="leading-relaxed">R (Bioconductor, DESeq2, phyloseq, vegan, ggplot2, dplyr)</li><li class="leading-relaxed">Databases &amp; BI: SQL, MySQL, SQLite, Microsoft Power BI</li><li class="leading-relaxed">Linux System Administration, Bash/GNU CLI, Git, GitHub CLI, PyPI Packaging</li></ul></div>
+<div class="surface rounded-lg p-5"><h3 class="text-sm font-semibold pb-2.5 border-b border-hairline">Pipelines, Containers &amp; HPC</h3><ul class="mt-3 space-y-2 text-xs text-secondary"><li class="leading-relaxed">Nextflow DSL2 &amp; nf-core Frameworks (sarek, bacaas, custom RNA-Seq)</li><li class="leading-relaxed">Snakemake Reproducible Workflow Automation</li><li class="leading-relaxed">Containerization: Docker &amp; Singularity / Apptainer</li><li class="leading-relaxed">HPC Cluster Scheduling &amp; Cloud Compute (AWS, GCP)</li></ul></div>
+<!-- PRERENDER:SKILLS_GRID:END -->
+      </div>
 
       <div class="surface rounded-lg p-5 mt-6">
         <div class="mb-3">
@@ -227,7 +336,12 @@
         </a>
       </div>
 
-      <div id="repos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="repos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- PRERENDER:REPOS_GRID:START -->
+<a href="https://github.com/s-sethupathy/clinical-wes-wgs-giab-benchmark" target="_blank" rel="noopener noreferrer" class="repo-card rounded-lg p-5 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2"><span class="font-semibold text-sm">clinical-wes-wgs-giab-benchmark</span><span class="tag-chip text-[11px] px-2 py-0.5 rounded">Nextflow / Python</span></div><p class="text-xs text-secondary mt-2.5 leading-relaxed">Public Nextflow DSL2 germline secondary pipeline benchmarked against GIAB HG002 with hap.py (99.82% SNP recall, 99.64% precision), DAG diagram, and runtime trace.</p></div><div class="flex items-center justify-between mt-4 pt-3 border-t border-hairline text-xs text-muted"><span>Public</span><span class="accent-text">github.com &rarr;</span></div></a>
+<a href="https://github.com/s-sethupathy/biomarkeranalysis" target="_blank" rel="noopener noreferrer" class="repo-card rounded-lg p-5 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2"><span class="font-semibold text-sm">biomarkeranalysis</span><span class="tag-chip text-[11px] px-2 py-0.5 rounded">Python</span></div><p class="text-xs text-secondary mt-2.5 leading-relaxed">Biomarker analysis workflow combining FASTA sequence processing, statistical scoring, and interactive visualization.</p></div><div class="flex items-center justify-between mt-4 pt-3 border-t border-hairline text-xs text-muted"><span>Public</span><span class="accent-text">github.com &rarr;</span></div></a>
+<!-- PRERENDER:REPOS_GRID:END -->
+      </div>
     </section>
 
     <!-- Contact -->

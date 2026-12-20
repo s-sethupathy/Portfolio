@@ -381,6 +381,7 @@ function renderExperienceAndCredentials() {
           </div>
           <div class="md:col-span-8">
             <h3 class="text-base font-semibold">${esc(exp.role)}</h3>
+            ${exp.environment ? `<div class="text-xs text-secondary mt-0.5">${esc(exp.environment)}</div>` : ''}
             <ul class="mt-3 space-y-1.5 text-sm text-secondary list-disc pl-4">
               ${exp.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}
             </ul>
@@ -545,6 +546,99 @@ function initMobileMenu() {
   });
 }
 
+function renderGiabValidation() {
+  const wrap = qs('#giab-validation-block');
+  if (!wrap || !state.data || !state.data.giabValidation) return;
+  const val = state.data.giabValidation;
+  const rowsHtml = (val.happyMetrics || [])
+    .map(
+      (r) => `
+      <tr>
+        <td class="py-2 px-3 font-medium">${esc(r.type)}</td>
+        <td class="py-2 px-3 text-right tabular-nums">${esc(r.truth_total)}</td>
+        <td class="py-2 px-3 text-right tabular-nums">${esc(r.tp)}</td>
+        <td class="py-2 px-3 text-right tabular-nums">${esc(r.fn)}</td>
+        <td class="py-2 px-3 text-right tabular-nums">${esc(r.fp)}</td>
+        <td class="py-2 px-3 text-right tabular-nums font-semibold accent-text">${esc(r.recall)}</td>
+        <td class="py-2 px-3 text-right tabular-nums font-semibold accent-text">${esc(r.precision)}</td>
+        <td class="py-2 px-3 text-right tabular-nums font-semibold">${esc(r.f1)}</td>
+      </tr>`
+    )
+    .join('');
+
+  const traceHtml = (val.runtimeTrace || [])
+    .map(
+      (t) => `
+      <tr>
+        <td class="py-1.5 px-3 font-medium">${esc(t.process)}</td>
+        <td class="py-1.5 px-3 text-right tabular-nums">${esc(t.realtime)}</td>
+        <td class="py-1.5 px-3 text-right tabular-nums">${esc(t.cpu)}</td>
+        <td class="py-1.5 px-3 text-right tabular-nums">${esc(t.peak_rss)}</td>
+      </tr>`
+    )
+    .join('');
+
+  wrap.innerHTML = `
+    <div class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 min-w-0 surface rounded-lg p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
+          <div>
+            <h3 class="text-sm font-semibold">${esc(val.title)}</h3>
+            <p class="text-xs text-muted mt-0.5">${esc(val.dataset)}</p>
+          </div>
+          <a href="${esc(val.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1 rounded text-xs font-medium inline-flex items-center gap-1.5">
+            <i class="fab fa-github"></i> Benchmark Repo
+          </a>
+        </div>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-hairline text-muted text-left">
+                <th class="py-2 px-3">Type</th><th class="py-2 px-3 text-right">Truth</th><th class="py-2 px-3 text-right">TP</th><th class="py-2 px-3 text-right">FN</th><th class="py-2 px-3 text-right">FP</th><th class="py-2 px-3 text-right">Recall</th><th class="py-2 px-3 text-right">Precision</th><th class="py-2 px-3 text-right">F1</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">${rowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+      <div class="lg:col-span-5 min-w-0 surface rounded-lg p-5">
+        <h3 class="text-sm font-semibold pb-3 border-b border-hairline">Nextflow Execution Trace (${esc(val.totalWallTime || '')})</h3>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-hairline text-muted text-left">
+                <th class="py-1.5 px-3">Process</th><th class="py-1.5 px-3 text-right">Wall</th><th class="py-1.5 px-3 text-right">%CPU</th><th class="py-1.5 px-3 text-right">Peak RSS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">${traceHtml}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderCaseStudies() {
+  const wrap = qs('#case-studies-grid');
+  if (!wrap || !state.data || !state.data.caseStudies) return;
+  wrap.innerHTML = state.data.caseStudies
+    .map(
+      (cs) => `
+      <article class="surface rounded-lg p-5 flex flex-col justify-between">
+        <div>
+          <div class="text-[11px] uppercase tracking-wider accent-text font-semibold">${esc(cs.context)}</div>
+          <h3 class="text-base font-semibold mt-1">${esc(cs.title)}</h3>
+          <dl class="mt-3.5 space-y-2.5 text-xs text-secondary leading-relaxed">
+            <div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Problem</dt><dd class="mt-0.5">${esc(cs.problem)}</dd></div>
+            <div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Architecture</dt><dd class="mt-0.5">${esc(cs.architecture)}</dd></div>
+            <div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Trade-offs</dt><dd class="mt-0.5">${esc(cs.tradeoffs)}</dd></div>
+            <div><dt class="font-semibold text-[11px] uppercase tracking-wider text-muted">Lessons</dt><dd class="mt-0.5">${esc(cs.lessons)}</dd></div>
+          </dl>
+        </div>
+      </article>`
+    )
+    .join('');
+}
+
 async function boot() {
   initTheme();
   initMobileMenu();
@@ -555,7 +649,13 @@ async function boot() {
     if (state.data.pipelines && state.data.pipelines.length) {
       state.selectedPipelineId = state.data.pipelines[0].id;
     }
+    const conf = qs('#confidentiality-note');
+    if (conf && state.data.profile && state.data.profile.confidentialityNote) {
+      conf.textContent = state.data.profile.confidentialityNote;
+    }
     renderHighlights();
+    renderGiabValidation();
+    renderCaseStudies();
     renderCategories();
     renderPipelineGridAndInspector();
     renderExperienceAndCredentials();

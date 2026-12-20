@@ -4,31 +4,63 @@
     "shortName": "Sethupathy S",
     "title": "Bioinformatics Developer & Clinical Genomics Engineer",
     "headline": "Custom Pipeline Development · Clinical & Research Genomics · Multi-Omics Integration · Python · FastAPI · Nextflow · Docker · Linux",
-    "about": "Bioinformatics Developer with 2 years of experience across 4,000+ human genome samples in Primary and Secondary Analysis—building end-to-end clinical and research genomics pipelines, variant interpretation workflows, gene/exon coverage QC platforms, RNA-Seq automation, and reporting systems across Python, FastAPI, Nextflow, SQL, Apptainer, Docker, and Linux.",
+    "about": "Bioinformatics Developer with 2 years of experience across 4,000+ human genome samples (~80% WES, ~20% WGS) in Primary and Secondary Analysis—building reproducible clinical and research genomics pipelines, exon-level coverage QC platforms, and Nextflow/Apptainer automation in a CLIA/NABL-aligned environment.",
+    "confidentialityNote": "Employer details and proprietary production code are confidential. The benchmarks and repositories below are public re-implementations validated on open GIAB reference datasets.",
+    "environment": "Clinical diagnostics lab, India (CLIA/NABL-aligned workflows)",
     "location": "Chennai, Tamil Nadu, India",
     "email": "sethupathyselvaraj01@gmail.com",
     "github": "https://github.com/s-sethupathy"
   },
   "highlights": [
-    { "value": "4,000+", "label": "Human Genomes (Primary & Secondary)" },
-    { "value": "2 Years", "label": "Clinical NGS & Bioinformatics" },
-    { "value": "4", "label": "Clinical & Microbial Pipelines" },
-    { "value": "150+", "label": "Microbiome Profiles Analyzed" }
+    { "value": "4,000+", "label": "Human Genomes (~80% WES / 20% WGS)" },
+    { "value": "2 Years", "label": "CLIA/NABL-Aligned Workflows" },
+    { "value": "~45–60%", "label": "Faster Batch Turnaround" },
+    { "value": "GIAB HG002", "label": "Public hap.py Validated" }
   ],
   "experience": [
     {
       "role": "Bioinformatics Developer · Clinical & Human Genomics",
+      "environment": "Clinical diagnostics lab, India (CLIA/NABL-aligned environment)",
       "period": "2 Years Experience",
       "location": "Chennai, Tamil Nadu, India",
       "type": "Primary & Secondary Analysis",
       "bullets": [
-        "Hands-on experience across 4,000+ human genome (WES/WGS) samples in Primary and Secondary Analysis—spanning BCL/FASTQ QC, alignment, deduplication, variant calling, annotation, and clinical reporting.",
-        "Created gene- and exon-level coverage and sequencing QC validation platforms used in routine laboratory workflows.",
-        "Developing reproducible Nextflow RNA-Seq and metagenomics pipelines (currently under production with early access).",
-        "Built clinical reporting automation for fertility genetics, carrier screening, trio analysis, and pharmacogenomics.",
-        "Engineered scalable internal analytics dashboards and workflow automation services using Python, FastAPI, SQL, Apptainer, Docker, Linux, and Nextflow."
+        "Processed 4,000+ human genome samples (~80% WES, ~20% WGS; typical sequencing batches of 16–48 samples) across Primary and Secondary Analysis—from BCL/FASTQ QC through alignment, deduplication, variant calling, and annotation.",
+        "Reduced secondary analysis turnaround by ~45–60% per sequencing batch by replacing manual script chains with parallelized Nextflow DSL2 and containerized execution.",
+        "Automated gene- and exon-level coverage auditing and on-target/off-target QC summaries, reducing manual analyst QC review time by ~70%.",
+        "Built clinical reporting automation supporting carrier screening, fertility genetics, trio analysis, and pharmacogenomics.",
+        "Developing containerized Nextflow RNA-Seq and dual-track metagenomics workflows (under production build with early access)."
       ],
       "stack": ["Python", "FastAPI", "Nextflow", "Apptainer", "Docker", "SQL", "Linux"]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "wes-wgs-secondary-architecture",
+      "title": "Germline WES & WGS Secondary Pipeline Modernization",
+      "context": "Clinical diagnostics lab environment · Batches of 16–48 samples",
+      "problem": "Sequential shell scripts across high-volume WES (~80%) and WGS (~20%) batches created inconsistent software states, slow queue throughput, and manual sample-tracking overhead.",
+      "architecture": "Designed a containerized Nextflow DSL2 workflow combining automated adapter/quality trimming, BWA-MEM2 (with optional GPU fq2bam fast-path), duplicate marking, variant calling, and a SHA-256 audit manifest.",
+      "tradeoffs": "Balanced Apptainer/Docker image portability against local GPU hardware acceleration by gating GPU execution dynamically based on host NVIDIA detection, ensuring identical outputs on CPU-only clusters.",
+      "lessons": "Automated pre- vs. post-trimming Q30/retention gates and deterministic lockfiles catch sample-prep anomalies upfront and eliminated ~45–60% of batch turnaround bottlenecks."
+    },
+    {
+      "id": "exon-coverage-bed-stratification",
+      "title": "Automated Exon-Level Coverage & Target BED Auditing",
+      "context": "Targeted clinical panels & WES validation workflows",
+      "problem": "High sample-wide mean depth (>100x WES) frequently masks localized coverage dropouts inside clinically critical exons, while monolithic multi-page QC HTMLs slow analyst sign-off.",
+      "architecture": "Built automated per-exon depth profiling paired with on-target, flanking buffer, and off-target variant/coverage stratification—splitting compact executive PDF sign-off reports from full uncapped multi-sheet Excel/TSV deliverables.",
+      "tradeoffs": "Capped executive PDF tables to flagged low-coverage genes/exons while keeping complete raw coordinates in structured spreadsheets, prioritizing fast clinical review without losing full auditability.",
+      "lessons": "Separating pass/warn/fail gate visualization from raw exon tables cut routine analyst QC review time by ~70% and standardized release-with-review decisions."
+    },
+    {
+      "id": "public-giab-benchmarking",
+      "title": "Reproducible GIAB HG002 Public Validation Benchmark",
+      "context": "Open-data verification · Nextflow DSL2 + hap.py",
+      "problem": "Proprietary clinical production pipelines cannot be shared publicly under NDA, making independent technical verification difficult for external teams and recruiters.",
+      "architecture": "Re-implemented the core secondary workflow as a standalone open Nextflow DSL2 repository executed end-to-end on public GIAB HG002 paired-end reads and evaluated against GIAB high-confidence truth sets with Illumina hap.py.",
+      "tradeoffs": "Scoped the public dataset to an open chr22 exon/high-confidence subset so any engineer can clone, execute locally on 4 CPU cores in minutes, and inspect real Nextflow DAG and trace metrics.",
+      "lessons": "Publishing exact Nextflow resource traces alongside hap.py precision/recall/F1 tables provides concrete, verifiable evidence of pipeline correctness with zero NDA exposure."
     }
   ],
   "education": [
@@ -64,7 +96,7 @@
         { "label": "Turnaround", "value": "48 hr" }
       ],
       "tags": ["Nextflow DSL2", "nf-core/sarek", "Parabricks", "BWA-MEM2", "GATK", "DeepVariant", "Mutect2", "Strelka2", "Manta", "CNVkit", "VEP", "SnpEff", "MultiQC"],
-      "repoUrl": null,
+      "repoUrl": "https://github.com/s-sethupathy/clinical-wes-wgs-giab-benchmark",
       "cliExample": "nextflow run nf-core/sarek -r 3.4.0 -profile docker --input samplesheet.csv --genome GRCh38 --tools haplotypecaller,mutect2,strelka,manta,cnvkit,vep",
       "stages": [
         {
@@ -362,7 +394,49 @@
     { "name": "dbNSFP", "role": "Aggregated in silico deleteriousness predictions (SIFT, PolyPhen-2, CADD, REVEL) and conservation." },
     { "name": "TCGA", "role": "Cancer multi-omics cohort benchmarks for biomarker validation and survival modeling." }
   ],
+  "giabValidation": {
+    "title": "Illumina hap.py Concordance vs. GIAB HG002 Truth Set",
+    "dataset": "GIAB HG002 (GRCh38 chr22:20000000-20300000 · PASS filter · 51.61x exon depth · 88.87% post-trim Q30)",
+    "repoUrl": "https://github.com/s-sethupathy/clinical-wes-wgs-giab-benchmark",
+    "totalWallTime": "1m 57s on 2 CPUs",
+    "happyMetrics": [
+      {
+        "type": "SNP",
+        "truth_total": 556,
+        "tp": 555,
+        "fn": 1,
+        "fp": 2,
+        "recall": "99.82%",
+        "precision": "99.64%",
+        "f1": "99.73%"
+      },
+      {
+        "type": "INDEL",
+        "truth_total": 58,
+        "tp": 56,
+        "fn": 2,
+        "fp": 1,
+        "recall": "96.55%",
+        "precision": "98.25%",
+        "f1": "97.39%"
+      }
+    ],
+    "runtimeTrace": [
+      { "process": "FASTP_TRIM", "realtime": "48.0s", "cpu": "97.2%", "peak_rss": "65.1 MB" },
+      { "process": "BWA_ALIGN_MARKDUP", "realtime": "28.1s", "cpu": "126.5%", "peak_rss": "172.3 MB" },
+      { "process": "MOSDEPTH_COVERAGE", "realtime": "2.7s", "cpu": "61.5%", "peak_rss": "200.7 MB" },
+      { "process": "BCFTOOLS_CALL_NORM", "realtime": "10.3s", "cpu": "78.9%", "peak_rss": "116.1 MB" },
+      { "process": "HAPPY_GIAB_BENCHMARK", "realtime": "15.0s", "cpu": "43.8%", "peak_rss": "208.5 MB" }
+    ]
+  },
   "repos": [
+    {
+      "name": "clinical-wes-wgs-giab-benchmark",
+      "language": "Nextflow / Python",
+      "visibility": "Public",
+      "description": "Public Nextflow DSL2 germline secondary pipeline benchmarked against GIAB HG002 with hap.py (99.82% SNP recall, 99.64% precision), DAG diagram, and runtime trace.",
+      "url": "https://github.com/s-sethupathy/clinical-wes-wgs-giab-benchmark"
+    },
     {
       "name": "biomarkeranalysis",
       "language": "Python",
