@@ -1,0 +1,19 @@
+{
+  "samples_screened": 3,
+  "amr_genes_detected": 1,
+  "drug_class_summary": {
+    "Beta-lactam": 1
+  },
+  "amr_hits": [
+    {
+      "sample_id": "META_GUT_2",
+      "category": "AMR",
+      "drug_class": "Beta-lactam",
+      "gene": "blaCTX-M-15",
+      "mapped_reads": 90,
+      "breadth_pct": 91.89,
+      "rpkm": 58696.93,
+      "status": "DETECTED"
+    }
+  ]
+}

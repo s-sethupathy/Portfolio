@@ -439,30 +439,139 @@
       {
         "id": "deeplocus",
         "name": "DeepLocus",
-        "status": "Production Core",
+        "status": "Validated End-to-End",
         "scope": "Human WGS & WES Secondary + Clinical Audit",
-        "summary": "Default DeepVariant calling + license-gated HaplotypeCaller/dual mode, Parabricks fq2bam GPU acceleration, target BED vs. off-target variant & coverage comparison, gene/exon depth profiling, and 7 specialized clinical genomic QC sub-modules."
-      },
-      {
-        "id": "rna-seq",
-        "name": "OmixHelm RNA-Seq",
-        "status": "Early Access",
-        "scope": "Transcriptomics, DGE & Splicing",
-        "summary": "Under active build with early access: stranded read QC, transcript quantification, DESeq2 differential expression, gene-set enrichment, and batch-effect reporting."
-      },
-      {
-        "id": "metagenomics",
-        "name": "OmixHelm Metagenomics",
-        "status": "Early Access",
-        "scope": "Shotgun & 16S Taxonomic Profiling",
-        "summary": "Under active build with early access: host-read depletion, dual-track assembly + read classification, alpha/beta diversity statistics, and resistance profiling."
+        "summary": "Default DeepVariant calling + license-gated HaplotypeCaller/dual mode, Parabricks fq2bam GPU acceleration, target BED vs. off-target variant & coverage comparison, gene/exon depth profiling, and 7 specialized clinical QC sub-modules.",
+        "sampleReportUrl": "benchmarks/HG002_report.pdf",
+        "cohortReportUrl": "benchmarks/cohort_qc_summary.pdf"
       },
       {
         "id": "epigenetics",
         "name": "OmixHelm Epigenetics",
-        "status": "Roadmap",
-        "scope": "Methylation & Chromatin Profiling",
-        "summary": "Scheduled suite expansion covering bisulfite/enzymatic methylation CpG calling, DMR detection, and ATAC-seq accessibility peaks under the same OmixHelm audit framework."
+        "status": "Validated End-to-End",
+        "scope": "ATAC-Seq, ChIP-Seq & Methyl-Seq",
+        "summary": "Poisson local-lambda peak calling, nucleosome periodicity & TSS enrichment QC, 3-letter C->T bisulfite alignment with lambda conversion audit, sliding-window DMR calling, and TF motif/replicate concordance (17 Nextflow tasks in 1m 15s).",
+        "sampleReportUrl": "benchmarks/EPI_ATAC_CTRL1_report.pdf",
+        "cohortReportUrl": "benchmarks/epi_cohort_qc_summary.pdf"
+      },
+      {
+        "id": "rna-seq",
+        "name": "OmixHelm RNA-Seq",
+        "status": "Validated End-to-End",
+        "scope": "Transcriptomics, DGE, Fusions & Splicing",
+        "summary": "Exon-union TPM quantification, strandedness & 5'-to-3' decay audit, median-of-ratios + BH FDR differential expression, intra-cohort purity correlation, and gated chimeric fusion + exon-skipping dPSI detection (15 Nextflow tasks PASS).",
+        "sampleReportUrl": "benchmarks/RNA_CASE_1_report.pdf",
+        "cohortReportUrl": "benchmarks/rna_cohort_qc_summary.pdf"
+      },
+      {
+        "id": "metagenomics",
+        "name": "OmixHelm Metagenomics",
+        "status": "Validated End-to-End",
+        "scope": "Shotgun Taxonomic, Decontam, AMR & MAGs",
+        "summary": "Human host-read depletion, 21-mer LCA taxonomic profiling, blank/NTC reagent decontamination, Shannon & Bray-Curtis diversity, and gated AMR gene breadth/RPKM screening + MAG completeness/strain auditing (16 Nextflow tasks PASS).",
+        "sampleReportUrl": "benchmarks/META_GUT_2_report.pdf",
+        "cohortReportUrl": "benchmarks/meta_cohort_qc_summary.pdf"
+      }
+    ],
+    "multiOmicsSubmodules": [
+      {
+        "id": "atac-fragment-qc",
+        "name": "atac-fragment-qc",
+        "module": "Epigenetics",
+        "category": "Chromatin Accessibility & Peak QC",
+        "dataset": "GIAB chr22 ATAC-seq replicates (EPI_ATAC_CTRL1 / CTRL2)",
+        "headline": "FRiP 0.6169 · TSS Enrich 414.67x",
+        "summary": "Calls Poisson local-lambda accessibility peaks, resolves NFR / mono- / di-nucleosome periodicity ratios, computes FRiP and TSS enrichment, and audits chrM contamination.",
+        "results": "EPI_ATAC_CTRL1 FRiP=0.6037 (308.57x TSS) · CTRL2 FRiP=0.6169 (414.67x TSS) · 0.0% chrM · Replicate Peak Jaccard=1.0",
+        "artifactUrl": "benchmarks/EPI_ATAC_CTRL1_report.pdf"
+      },
+      {
+        "id": "methyl-conversion-dmr",
+        "name": "methyl-conversion-dmr",
+        "module": "Epigenetics (Gated)",
+        "category": "3-Letter Bisulfite Conversion & DMRs",
+        "dataset": "Directional Methyl-seq control vs. treated + lambda spike-in",
+        "headline": "2/2 True DMRs (Delta-Beta +/-0.76)",
+        "summary": "Performs 3-letter in-silico C->T/G->A alignment, scores unmethylated lambda conversion %, and detects hyper- and hypomethylated sliding-window DMRs.",
+        "results": "chr22_sub:17000-17500 Hypermethylated (+0.7637, p=0.0) · 86500-87000 Hypomethylated (-0.6667, p=0.0) · Conversion ~97.3%",
+        "artifactUrl": "benchmarks/epi_dmr.json"
+      },
+      {
+        "id": "motif-footprint-audit",
+        "name": "motif-footprint-audit",
+        "module": "Epigenetics (Gated)",
+        "category": "TF Motif Enrichment & Concordance",
+        "dataset": "Called chromatin peak sequences vs. genomic background",
+        "headline": "5 Enriched Regulatory Motifs",
+        "summary": "Quantifies IUPAC transcription-factor motif enrichment inside accessibility peaks alongside pairwise replicate Jaccard reproducibility.",
+        "results": "CTCF & YY1 enriched · AP1, SP1 & ETS1 recovered · Pairwise replicate Jaccard=1.0 (CONCORDANT)",
+        "artifactUrl": "benchmarks/epi_motif_footprint.json"
+      },
+      {
+        "id": "rna-strand-genebody-qc",
+        "name": "rna-strand-genebody-qc",
+        "module": "RNA-Seq",
+        "category": "Exon-Union TPM & Strandedness Audit",
+        "dataset": "4-sample stranded RNA-seq cohort (RNA_CTRL_1/2, RNA_CASE_1/2)",
+        "headline": "100% Stranded · 100% Exonic (PASS)",
+        "summary": "Quantifies gene raw counts & TPM, infers protocol strandedness purity, measures rRNA leakage, and computes 5'-to-3' transcript coverage decay ratio.",
+        "results": "4/4 PASS · 100% stranded_forward · 0.0% rRNA · 5'/3' bias 1.09–1.50 across chr22 transcripts",
+        "artifactUrl": "benchmarks/RNA_CASE_1_report.pdf"
+      },
+      {
+        "id": "rna-diff-expr-purity",
+        "name": "rna-diff-expr-purity",
+        "module": "RNA-Seq",
+        "category": "Differential Expression & Cohort Purity",
+        "dataset": "Case vs. Control cohort (median-of-ratios + BH FDR)",
+        "headline": "2/2 DEGs Recovered · r=0.9961 Purity",
+        "summary": "Computes size-factor normalized expression, Wald z-test BH-adjusted FDR differential genes, and within-condition pairwise log2(TPM) outlier correlation.",
+        "results": "TANGO2 Upregulated (log2FC +2.695, FDR=0.0) · DGCR8 Downregulated (log2FC -2.41, FDR=0.0) · Concordant Purity",
+        "artifactUrl": "benchmarks/rna_de_and_purity.json"
+      },
+      {
+        "id": "rna-fusion-splice-audit",
+        "name": "rna-fusion-splice-audit",
+        "module": "RNA-Seq (Gated)",
+        "category": "Chimeric Gene Fusions & PSI Splicing",
+        "dataset": "RNA-seq cohort BAMs with chimeric reads & exon skipping",
+        "headline": "ARVCF::ZDHHC8 Fusion · dPSI -0.869",
+        "summary": "Detects inter- and intra-chromosomal fusion pairs from discordant/split alignments and scores exon Percent Spliced In (dPSI) differential splicing.",
+        "results": "ARVCF::ZDHHC8 HIGH_CONFIDENCE in CASE_1/2 (36 reads each) · RANBP1|exon_2 Exon_Skipping dPSI=-0.869",
+        "artifactUrl": "benchmarks/rna_fusion_splice.json"
+      },
+      {
+        "id": "meta-decontam-diversity",
+        "name": "meta-decontam-diversity",
+        "module": "Metagenomics",
+        "category": "Host Depletion, K-mer LCA & Kitome QC",
+        "dataset": "2 gut shotgun samples + 1 blank extraction control (META_NTC_BLANK)",
+        "headline": "11.8% Host Depleted · Kitome Flagged",
+        "summary": "Removes host reads, classifies microbial taxa via 21-mer unique LCA, isolates blank-enriched reagent contaminants, and calculates Shannon/Bray-Curtis diversity.",
+        "results": "100% classified · Ralstonia_pickettii flagged (93.75% blank vs 1.30% bio) · Shannon 1.30–1.46",
+        "artifactUrl": "benchmarks/meta_cohort_diversity.json"
+      },
+      {
+        "id": "meta-amr-virulence",
+        "name": "meta-amr-virulence",
+        "module": "Metagenomics (Gated)",
+        "category": "Antimicrobial Resistance Breadth & RPKM",
+        "dataset": "Microbial BAM screening against curated AMR determinants",
+        "headline": "blaCTX-M-15 DETECTED (91.89% Breadth)",
+        "summary": "Measures reference gene breadth coverage and RPKM abundance across Beta-lactam, Glycopeptide, and multidrug classes.",
+        "results": "META_GUT_2 Beta-lactam blaCTX-M-15 DETECTED at 91.89% breadth (90 reads, 58,696 RPKM)",
+        "artifactUrl": "benchmarks/meta_amr_cohort.json"
+      },
+      {
+        "id": "meta-mag-strain-audit",
+        "name": "meta-mag-strain-audit",
+        "module": "Metagenomics (Gated)",
+        "category": "MAG Completeness, Contam & Strain Audit",
+        "dataset": "12 microbial genome bins across cohort samples",
+        "headline": "6 High-Quality · 3 Medium-Quality Bins",
+        "summary": "Grades assembled/reference microbial bins by genomic window completeness, estimated contamination %, and within-species SNV strain heterogeneity.",
+        "results": "Akkermansia_muciniphila 100.0% complete (0.0% contam) · Faecalibacterium_prausnitzii 99.38% complete",
+        "artifactUrl": "benchmarks/meta_mag_audit.json"
       }
     ],
     "deeplocusSubmodules": [

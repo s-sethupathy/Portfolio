@@ -1,0 +1,28 @@
+{
+  "fusion_calls_count": 2,
+  "fusions": [
+    {
+      "sample_id": "RNA_CASE_1",
+      "gene_pair": "ARVCF::ZDHHC8",
+      "supporting_reads": 36,
+      "confidence": "HIGH_CONFIDENCE"
+    },
+    {
+      "sample_id": "RNA_CASE_2",
+      "gene_pair": "ARVCF::ZDHHC8",
+      "supporting_reads": 36,
+      "confidence": "HIGH_CONFIDENCE"
+    }
+  ],
+  "differential_splicing_events": 1,
+  "splicing_events": [
+    {
+      "gene": "RANBP1",
+      "exon": "RANBP1|exon_2",
+      "psi_control": 0.957,
+      "psi_case": 0.088,
+      "delta_psi": -0.869,
+      "event_type": "Exon_Skipping"
+    }
+  ]
+}

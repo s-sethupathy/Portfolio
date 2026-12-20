@@ -633,6 +633,10 @@ function renderOmixHelmSuite() {
           <div class="text-[11px] text-muted mt-1">${esc(m.scope)}</div>
           <p class="text-xs text-secondary mt-2 leading-relaxed">${esc(m.summary)}</p>
         </div>
+        <div class="flex flex-wrap gap-3 mt-3 pt-2 border-t border-hairline text-[11px]">
+          <a href="${esc(m.sampleReportUrl || '')}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Sample PDF &rarr;</a>
+          <a href="${esc(m.cohortReportUrl || '')}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Cohort PDF &rarr;</a>
+        </div>
       </div>`
     )
     .join('');
@@ -659,6 +663,28 @@ function renderOmixHelmSuite() {
     )
     .join('');
 
+  const moHtml = (suite.multiOmicsSubmodules || [])
+    .map(
+      (s) => `
+      <article class="surface rounded-lg p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <code class="text-xs font-semibold accent-text">${esc(s.name)}</code>
+            <span class="tag-chip text-[11px] px-2 py-0.5 rounded">${esc(s.module)}</span>
+          </div>
+          <div class="text-xs font-semibold mt-1">${esc(s.headline)}</div>
+          <div class="text-[11px] text-muted mt-0.5">${esc(s.category)}</div>
+          <p class="text-xs text-secondary mt-2 leading-relaxed">${esc(s.summary)}</p>
+          <div class="text-[11px] text-muted mt-2.5 pt-2 border-t border-hairline"><strong>Validation:</strong> ${esc(s.results)}</div>
+        </div>
+        <div class="flex items-center justify-between mt-3 pt-2 border-t border-hairline text-[11px]">
+          <span class="text-muted">Private Source · E2E Verified</span>
+          <a href="${esc(s.artifactUrl)}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Result Artifact &rarr;</a>
+        </div>
+      </article>`
+    )
+    .join('');
+
   wrap.innerHTML = `
     <div class="surface rounded-lg p-5 mb-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-hairline">
@@ -668,10 +694,10 @@ function renderOmixHelmSuite() {
         </div>
         <div class="flex flex-wrap gap-2">
           <a href="${esc(suite.sampleReportUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5">
-            <i class="far fa-file-pdf"></i> Sample GIAB Report (PDF)
+            <i class="far fa-file-pdf"></i> GIAB Sample PDF
           </a>
           <a href="${esc(suite.cohortReportUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5">
-            <i class="far fa-file-pdf"></i> Cohort Summary (PDF)
+            <i class="far fa-file-pdf"></i> Cohort Summary PDF
           </a>
         </div>
       </div>
@@ -679,7 +705,9 @@ function renderOmixHelmSuite() {
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">${modsHtml}</div>
     </div>
     <h3 class="text-sm font-semibold mb-3">DeepLocus · 7 Validated Complex-Genomic Engines (Benchmark Results)</h3>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">${subsHtml}</div>`;
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">${subsHtml}</div>
+    <h3 class="text-sm font-semibold mb-3">Epigenetics, RNA-Seq &amp; Metagenomics · 9 Validated Specialty Engines</h3>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">${moHtml}</div>`;
 }
 
 function renderCaseStudies() {

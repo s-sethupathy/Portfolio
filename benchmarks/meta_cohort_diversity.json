@@ -1,0 +1,56 @@
+{
+  "samples_audited": 3,
+  "blank_controls_present": 1,
+  "flagged_contaminants_count": 1,
+  "flagged_contaminants": [
+    {
+      "taxon": "Ralstonia_pickettii",
+      "mean_blank_rel_pct": 93.75,
+      "mean_bio_rel_pct": 1.299,
+      "classification": "PROBABLE_KITOME_CONTAMINANT"
+    }
+  ],
+  "per_sample_decontam": [
+    {
+      "sample_id": "META_GUT_2",
+      "condition": "case",
+      "reagent_contaminant_pct": 1.49,
+      "shannon_diversity": 1.4595
+    },
+    {
+      "sample_id": "META_GUT_1",
+      "condition": "case",
+      "reagent_contaminant_pct": 1.11,
+      "shannon_diversity": 1.3011
+    },
+    {
+      "sample_id": "META_NTC_BLANK",
+      "condition": "blank",
+      "reagent_contaminant_pct": 93.75,
+      "shannon_diversity": 0.2338
+    }
+  ],
+  "beta_diversity_bray_curtis": [
+    {
+      "sample_a": "META_GUT_2",
+      "sample_b": "META_GUT_1",
+      "condition_a": "case",
+      "condition_b": "case",
+      "bray_curtis_dissimilarity": 0.4389
+    },
+    {
+      "sample_a": "META_GUT_2",
+      "sample_b": "META_NTC_BLANK",
+      "condition_a": "case",
+      "condition_b": "blank",
+      "bray_curtis_dissimilarity": 0.9226
+    },
+    {
+      "sample_a": "META_GUT_1",
+      "sample_b": "META_NTC_BLANK",
+      "condition_a": "case",
+      "condition_b": "blank",
+      "bray_curtis_dissimilarity": 0.9264
+    }
+  ]
+}

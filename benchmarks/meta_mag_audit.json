@@ -1,0 +1,127 @@
+{
+  "bins_evaluated": 12,
+  "high_quality_bins": 6,
+  "medium_quality_bins": 3,
+  "bins": [
+    {
+      "sample_id": "META_GUT_1",
+      "bin_taxon": "Akkermansia_muciniphila",
+      "contigs": 1,
+      "mapped_reads": 420,
+      "completeness_pct": 100.0,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "High-Quality"
+    },
+    {
+      "sample_id": "META_GUT_1",
+      "bin_taxon": "Faecalibacterium_prausnitzii",
+      "contigs": 1,
+      "mapped_reads": 560,
+      "completeness_pct": 99.38,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "High-Quality"
+    },
+    {
+      "sample_id": "META_GUT_2",
+      "bin_taxon": "Escherichia_coli",
+      "contigs": 1,
+      "mapped_reads": 720,
+      "completeness_pct": 99.33,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "High-Quality"
+    },
+    {
+      "sample_id": "META_GUT_1",
+      "bin_taxon": "Bacteroides_fragilis",
+      "contigs": 1,
+      "mapped_reads": 680,
+      "completeness_pct": 98.89,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "High-Quality"
+    },
+    {
+      "sample_id": "META_NTC_BLANK",
+      "bin_taxon": "Ralstonia_pickettii",
+      "contigs": 1,
+      "mapped_reads": 360,
+      "completeness_pct": 97.5,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "High-Quality"
+    },
+    {
+      "sample_id": "META_GUT_2",
+      "bin_taxon": "Bacteroides_fragilis",
+      "contigs": 1,
+      "mapped_reads": 320,
+      "completeness_pct": 94.44,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "High-Quality"
+    },
+    {
+      "sample_id": "META_GUT_2",
+      "bin_taxon": "Faecalibacterium_prausnitzii",
+      "contigs": 1,
+      "mapped_reads": 240,
+      "completeness_pct": 85.62,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "Medium-Quality"
+    },
+    {
+      "sample_id": "META_GUT_2",
+      "bin_taxon": "Akkermansia_muciniphila",
+      "contigs": 1,
+      "mapped_reads": 220,
+      "completeness_pct": 85.33,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "Medium-Quality"
+    },
+    {
+      "sample_id": "META_GUT_1",
+      "bin_taxon": "Escherichia_coli",
+      "contigs": 1,
+      "mapped_reads": 120,
+      "completeness_pct": 66.67,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "Medium-Quality"
+    },
+    {
+      "sample_id": "META_GUT_2",
+      "bin_taxon": "Ralstonia_pickettii",
+      "contigs": 1,
+      "mapped_reads": 24,
+      "completeness_pct": 25.0,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "Low-Quality"
+    },
+    {
+      "sample_id": "META_GUT_1",
+      "bin_taxon": "Ralstonia_pickettii",
+      "contigs": 1,
+      "mapped_reads": 20,
+      "completeness_pct": 22.5,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "Low-Quality"
+    },
+    {
+      "sample_id": "META_NTC_BLANK",
+      "bin_taxon": "Escherichia_coli",
+      "contigs": 1,
+      "mapped_reads": 24,
+      "completeness_pct": 18.67,
+      "contamination_pct": 0.0,
+      "strain_heterogeneity_pct": 0.0,
+      "quality_grade": "Low-Quality"
+    }
+  ]
+}

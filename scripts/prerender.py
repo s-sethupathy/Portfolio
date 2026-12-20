@@ -266,7 +266,10 @@ def render_omixhelm_suite(data: dict) -> str:
         f'<span class="tag-chip text-[11px] px-2 py-0.5 rounded">{e(m["status"])}</span>'
         f'</div><div class="text-[11px] text-muted mt-1">{e(m["scope"])}</div>'
         f'<p class="text-xs text-secondary mt-2 leading-relaxed">{e(m["summary"])}</p></div>'
-        f'</div>'
+        f'<div class="flex flex-wrap gap-3 mt-3 pt-2 border-t border-hairline text-[11px]">'
+        f'<a href="{e(m.get("sampleReportUrl", ""))}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Sample PDF &rarr;</a>'
+        f'<a href="{e(m.get("cohortReportUrl", ""))}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Cohort PDF &rarr;</a>'
+        f'</div></div>'
         for m in suite.get("modules", [])
     )
     subs_html = "\n".join(
@@ -285,20 +288,38 @@ def render_omixhelm_suite(data: dict) -> str:
         f'</div></article>'
         for s in suite.get("deeplocusSubmodules", [])
     )
+    mo_html = "\n".join(
+        f'<article class="surface rounded-lg p-4 flex flex-col justify-between">'
+        f'<div><div class="flex items-center justify-between gap-2">'
+        f'<code class="text-xs font-semibold accent-text">{e(s["name"])}</code>'
+        f'<span class="tag-chip text-[11px] px-2 py-0.5 rounded">{e(s["module"])}</span>'
+        f'</div>'
+        f'<div class="text-xs font-semibold mt-1">{e(s["headline"])}</div>'
+        f'<div class="text-[11px] text-muted mt-0.5">{e(s["category"])}</div>'
+        f'<p class="text-xs text-secondary mt-2 leading-relaxed">{e(s["summary"])}</p>'
+        f'<div class="text-[11px] text-muted mt-2.5 pt-2 border-t border-hairline"><strong>Validation:</strong> {e(s["results"])}</div></div>'
+        f'<div class="flex items-center justify-between mt-3 pt-2 border-t border-hairline text-[11px]">'
+        f'<span class="text-muted">Private Source · E2E Verified</span>'
+        f'<a href="{e(s["artifactUrl"])}" target="_blank" rel="noopener noreferrer" class="accent-text font-medium hover:underline">Result Artifact &rarr;</a>'
+        f'</div></article>'
+        for s in suite.get("multiOmicsSubmodules", [])
+    )
     return (
         f'<div class="surface rounded-lg p-5 mb-6">'
         f'<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-hairline">'
         f'<div><h3 class="text-base font-semibold">{e(suite.get("name", "OmixHelm"))} Master Orchestrator</h3>'
         f'<p class="text-xs text-muted mt-0.5">{e(suite.get("tagline", ""))}</p></div>'
         f'<div class="flex flex-wrap gap-2">'
-        f'<a href="{e(suite.get("sampleReportUrl", ""))}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5"><i class="far fa-file-pdf"></i> Sample GIAB Report (PDF)</a>'
-        f'<a href="{e(suite.get("cohortReportUrl", ""))}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5"><i class="far fa-file-pdf"></i> Cohort Summary (PDF)</a>'
+        f'<a href="{e(suite.get("sampleReportUrl", ""))}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5"><i class="far fa-file-pdf"></i> GIAB Sample PDF</a>'
+        f'<a href="{e(suite.get("cohortReportUrl", ""))}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5"><i class="far fa-file-pdf"></i> Cohort Summary PDF</a>'
         f'</div></div>'
         f'<p class="text-xs sm:text-sm text-secondary mt-3 leading-relaxed">{e(suite.get("description", ""))}</p>'
         f'<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">{mods_html}</div>'
         f'</div>'
         f'<h3 class="text-sm font-semibold mb-3">DeepLocus · 7 Validated Complex-Genomic Engines (Benchmark Results)</h3>'
-        f'<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">{subs_html}</div>'
+        f'<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">{subs_html}</div>'
+        f'<h3 class="text-sm font-semibold mb-3">Epigenetics, RNA-Seq &amp; Metagenomics · 9 Validated Specialty Engines</h3>'
+        f'<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">{mo_html}</div>'
     )
 
 

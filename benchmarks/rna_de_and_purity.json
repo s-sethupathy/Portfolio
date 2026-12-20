@@ -1,0 +1,132 @@
+{
+  "contrast": "case_vs_control",
+  "samples_analyzed": 4,
+  "genes_tested": 6,
+  "significant_degs_total": 2,
+  "upregulated_count": 1,
+  "downregulated_count": 1,
+  "sample_purity_audit": [
+    {
+      "sample_id": "RNA_CTRL_2",
+      "condition": "control",
+      "size_factor": 1.0463,
+      "mean_within_condition_corr": 0.9914,
+      "purity_status": "CONCORDANT"
+    },
+    {
+      "sample_id": "RNA_CTRL_1",
+      "condition": "control",
+      "size_factor": 1.0035,
+      "mean_within_condition_corr": 0.9914,
+      "purity_status": "CONCORDANT"
+    },
+    {
+      "sample_id": "RNA_CASE_1",
+      "condition": "case",
+      "size_factor": 1.0518,
+      "mean_within_condition_corr": 0.9994,
+      "purity_status": "CONCORDANT"
+    },
+    {
+      "sample_id": "RNA_CASE_2",
+      "condition": "case",
+      "size_factor": 1.0648,
+      "mean_within_condition_corr": 0.9994,
+      "purity_status": "CONCORDANT"
+    }
+  ],
+  "pairwise_tpm_correlation": [
+    {
+      "sample_a": "RNA_CTRL_2",
+      "sample_b": "RNA_CTRL_1",
+      "same_condition": true,
+      "pearson_log2_tpm": 0.9914
+    },
+    {
+      "sample_a": "RNA_CTRL_2",
+      "sample_b": "RNA_CASE_1",
+      "same_condition": false,
+      "pearson_log2_tpm": -0.7277
+    },
+    {
+      "sample_a": "RNA_CTRL_2",
+      "sample_b": "RNA_CASE_2",
+      "same_condition": false,
+      "pearson_log2_tpm": -0.7441
+    },
+    {
+      "sample_a": "RNA_CTRL_1",
+      "sample_b": "RNA_CASE_1",
+      "same_condition": false,
+      "pearson_log2_tpm": -0.7677
+    },
+    {
+      "sample_a": "RNA_CTRL_1",
+      "sample_b": "RNA_CASE_2",
+      "same_condition": false,
+      "pearson_log2_tpm": -0.781
+    },
+    {
+      "sample_a": "RNA_CASE_1",
+      "sample_b": "RNA_CASE_2",
+      "same_condition": true,
+      "pearson_log2_tpm": 0.9994
+    }
+  ],
+  "top_differential_genes": [
+    {
+      "gene": "TANGO2",
+      "mean_norm_control": 190.28,
+      "mean_norm_case": 1141.44,
+      "log2_fold_change": 2.578,
+      "pvalue": 0.0,
+      "padj": 0.0,
+      "regulation": "Upregulated"
+    },
+    {
+      "gene": "DGCR8",
+      "mean_norm_control": 886.18,
+      "mean_norm_case": 163.5,
+      "log2_fold_change": -2.431,
+      "pvalue": 0.0,
+      "padj": 0.0,
+      "regulation": "Downregulated"
+    },
+    {
+      "gene": "RANBP1",
+      "mean_norm_control": 484.95,
+      "mean_norm_case": 327.0,
+      "log2_fold_change": -0.567,
+      "pvalue": 0.0,
+      "padj": 0.0,
+      "regulation": "Not_Significant"
+    },
+    {
+      "gene": "TRMT2A",
+      "mean_norm_control": 326.86,
+      "mean_norm_case": 301.44,
+      "log2_fold_change": -0.116,
+      "pvalue": 0.0,
+      "padj": 0.0,
+      "regulation": "Not_Significant"
+    },
+    {
+      "gene": "ZDHHC8",
+      "mean_norm_control": 212.96,
+      "mean_norm_case": 235.3,
+      "log2_fold_change": 0.143,
+      "pvalue": 0.084382,
+      "padj": 0.101258,
+      "regulation": "Not_Significant"
+    },
+    {
+      "gene": "ARVCF",
+      "mean_norm_control": 159.29,
+      "mean_norm_case": 173.86,
+      "log2_fold_change": 0.125,
+      "pvalue": 0.24367,
+      "padj": 0.24367,
+      "regulation": "Not_Significant"
+    }
+  ]
+}
